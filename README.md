@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/34829713/README.md)
 # Coder Compare
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24209256.svg)](https://doi.org/10.5281/zenodo.24209256)
@@ -15,10 +14,20 @@ Created by Taylor G. Morales Long.
 |---|---|
 | Disagreement | The coders annotated the same utterance but gave it different codes |
 | Different timing | Same tier, but the start or end time differs |
-| Different tier | Same times, but the coders used different tiers |
+| Different tier | Same times, but the coders used different tiers. Optionally, also a code whose first three letters do not match the last three letters of its tier, such as `CAR:CON` on a tier ending in `chi` |
 | Missing | One coder has an annotation the other does not |
 
 It also lists the pairs of codes that are most often confused.
+
+If a recording has files from only one coder so far, Coder Compare still reads them and lists their annotations by time at the end of the results, as cards in the same style as the By type view. The Per utterance view also shows the utterance each is tied to. They are compared once another coder's files are added.
+
+Findings can be viewed three ways (instructions and background are on the page's About and help tab):
+
+- **By type**: grouped by kind of problem.
+- **Steps in time order**: a checklist with one step per utterance that needs fixing, in the order they occur in the recording. Click a step to tick it off.
+- **Per utterance**: each finding next to the utterance it is tied to, with the utterances just before and after it. This needs the utterance tiers. Coder Compare picks them for you when your coded tiers are attached to them in ELAN, or when a tier looks like speech, and you can click to change them.
+
+**Working next to ELAN.** Click **Side-by-side with ELAN** for a narrow layout that fits half a screen, with ELAN in the other half. The page shows how to set the two windows up. To jump to a finding, type its time into ELAN's time code box. Coder Compare never changes your files, so all edits are made in ELAN.
 
 ## How to use it
 
@@ -26,6 +35,7 @@ It also lists the pairs of codes that are most often confused.
 2. Name each file so it starts with the recording ID and ends with the coder, separated by underscores, for example `F004_task_TM.eaf`.
 3. Choose the folder that holds all the `.eaf` files you want to compare.
 4. Type the names of the tiers to compare, exactly as they appear in ELAN.
+   Optionally, enter the minimum overlap percentage you will use in ELAN for Cohen's kappa. At 100, times must be identical.
 5. Click a recording to see its findings.
 
 The page opens with made-up example data so you can see how it works first.
@@ -34,7 +44,8 @@ The page opens with made-up example data so you can see how it works first.
 
 - Files are read inside the browser tab. They are never uploaded.
 - The page makes no connection to any other site, and it works with no internet connection.
-- Only `.eaf` files are read, and only the tiers you name. Video and audio are never opened.
+- Only `.eaf` files are read, and only the tiers named in step 2. Video and audio are never opened.
+- Utterance text, if you use the Per utterance view, is shown on screen only. It is never included in the CSV or Excel files you save.
 - Nothing is stored. Closing the tab clears everything.
 
 You can confirm this by turning off Wi-Fi after the page loads, or by watching the Network tab in your browser's developer tools.
@@ -46,7 +57,7 @@ Click **Save Excel check file** to get a workbook that holds every annotation an
 ## What it does not do
 
 - **It does not calculate reliability.** Use ELAN's own inter-annotator reliability function for the figures you report. Coder Compare is for finding and resolving disagreements faster.
-- **It needs identical times.** Two annotations count as the same utterance only when the tier, start time and end time are identical. It suits projects where every coder starts from the same pre-segmented file.
+- **Matching follows your overlap setting.** By default, two annotations count as the same utterance only when the tier, start time and end time are identical. You can lower the overlap needed for a match to the percentage you use in ELAN, measured the way ELAN does for modified Cohen's kappa: as a percentage of the longer of the two annotations. The tool works best for projects where every coder starts from the same pre-segmented file.
 - **Tier names must match.** The same tier must have the same name in every coder's file.
 
 ## Testing so far
@@ -65,13 +76,13 @@ The author designed the tool, decided how it should work, and tested it. The cod
 
 If you use Coder Compare in your research, please cite it:
 
-> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.5) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
+> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.15) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
 
 That DOI always points to the latest version. To cite the exact version you used, open the Zenodo page and copy the DOI listed for that version.
 
 A sentence you can adapt for a methods section:
 
-> Disagreements between coders were identified using Coder Compare (Version 1.5; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
+> Disagreements between coders were identified using Coder Compare (Version 1.15; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
 
 BibTeX:
 
@@ -80,7 +91,7 @@ BibTeX:
   author    = {Morales Long, Taylor G.},
   title     = {Coder Compare: Finds coder disagreements in ELAN files},
   year      = {2026},
-  version   = {1.5},
+  version   = {1.15},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24209256},
   url       = {https://doi.org/10.5281/zenodo.24209256}

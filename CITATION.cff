@@ -6,8 +6,8 @@ abstract: "A single-file web tool that compares coders' ELAN annotation files an
 authors:
   - family-names: "Morales Long"
     given-names: "Taylor G."
-version: "1.5"
-date-released: 2026-11-13
+version: "1.15"
+date-released: 2026-12-02
 license: MIT
 doi: 10.5281/zenodo.24209256
 identifiers:

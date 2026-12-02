@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Coder Compare, version 1.5. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
+<!-- Coder Compare, version 1.15. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -48,7 +48,7 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:8px;p
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #drop{border:2px dashed var(--line);border-radius:8px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 #drop.over{border-color:var(--accent);background:var(--accent-soft)}
-#tier-input{font:14px var(--mono);flex:1;min-width:220px;max-width:560px}
+#tier-input,#utt-input{font:14px var(--mono);flex:1;min-width:220px;max-width:560px}
 button.tier-chip{font:13px var(--mono);border-radius:999px;padding:3px 12px}
 button.tier-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 button,.btn{font:500 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
@@ -59,6 +59,7 @@ input[type=text],select{font:14px var(--body);color:var(--ink);background:var(--
 input.cell{font:13px var(--mono);width:100%;min-width:90px}
 label.check{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer}
 label.check code{font:13px var(--mono)}
+#opt-ov{width:74px;font:14px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
 .tall{max-height:560px;overflow-y:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
@@ -198,6 +199,74 @@ table{font-size:14.5px}
 .count{font-size:13.5px;padding:3px 11px}
 .rec-id{font-size:16px}
 button,.btn,input[type=text],select{font-size:15px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:6px}
+.page{display:flex;flex-direction:column;gap:20px}
+.page[hidden]{display:none}
+.pagetabs{display:flex;gap:6px}
+.pagetabs button{border-radius:999px;font-weight:600;padding:7px 18px}
+.pagetabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.about-list{margin:0;padding-left:22px}
+.about-list li,#page-about li{margin:4px 0}
+#page-about ul{margin:0;padding-left:20px}
+.lbl{min-width:118px}
+.step.check{cursor:pointer}
+.step.check:hover{border-color:var(--accent)}
+.foot{text-align:center;max-width:none}
+.solo-head{margin-top:14px}
+.count.tierc{background:var(--tier-bg);color:var(--tier-ink)}
+.count.solo-count{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.solo-lane{flex:0 1 340px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:transparent;font-weight:600;padding:9px 16px;margin-bottom:-2px;color:var(--muted)}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.progress{font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel)}
+.step.done{background:var(--paper)}
+.step.done .step-main{opacity:.55}
+.step.done .step-time{text-decoration:line-through}
+.step-check{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:44px}
+.step-check input{width:20px;height:20px;accent-color:var(--accent)}
+.step-n{font:600 13px var(--mono);color:var(--muted)}
+.step-main{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.step-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.step-time{font:600 22px/1.15 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.step-end{font:13.5px var(--mono);color:var(--muted)}
+.step-do{margin:0;padding-left:20px}
+.step-do li{margin:2px 0}
+.step .card-who{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+.step .avatar{background:var(--panel);color:var(--ink);border:2px solid var(--muted)}
+.step .card-who .none .avatar{border:2px dashed var(--c-miss)}
+.tabs{flex-wrap:wrap}
+.view-row{margin-top:4px}
+#btn-side[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.side-banner{background:var(--accent-soft);color:var(--ink)}
+.side-banner ol{margin:6px 0 0;padding-left:20px}
+.side-banner li{margin:3px 0}
+/* Side-by-side with ELAN: only what is needed to work through findings, sized for half a screen */
+body.side{padding:8px 8px 40px;font-size:14.5px}
+body.side main{max-width:none;gap:10px}
+body.side header > p, body.side main > p.foot{display:none}
+body.side h1{font-size:18px}
+body.side section[aria-labelledby="s1"], body.side section[aria-labelledby="s3"]{display:none}
+body.side section{padding:12px;gap:10px}
+body.side .block:has(#rec-table), body.side .block:has(#conf-table), body.side section > details, body.side .block > h3{display:none}
+body.side .headline b{font-size:17px}
+body.side .tabs{position:sticky;top:0;z-index:3;background:var(--panel)}
+body.side .tabs button{padding:8px 10px}
+body.side .rec > summary{padding:8px 10px}
+body.side .rec-body{padding:10px}
+body.side .step{padding:10px 12px;gap:10px}
+body.side .step-check{min-width:32px}
+body.side .step-time{font-size:19px}
+body.side .files{display:none}
+.ctx-lines{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--line);padding-left:12px}
+.ctx-line{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ctx-line .tag{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;min-width:66px;text-align:center}
+.ctx-line .spk{font:12px var(--mono);color:var(--muted)}
+.ctx-line.main{background:var(--accent-soft);border-radius:8px;padding:6px 8px;margin:2px 0 2px -8px}
+.ctx-line.main .tag{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ctx-line.main .said{font-size:16px}
+.ctx-line.near .said{font-weight:600}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -205,26 +274,21 @@ button,.btn,input[type=text],select{font-size:15px}
 <main>
 <header>
   <h1>Coder Compare</h1>
-  <p>For ELAN files. Find every utterance where coders disagree. Upload every coder's ELAN files for the same recordings, and get a line-by-line list of different codes, different tiers, different timing and missing annotations.</p>
-  <p class="privacy small"><span>Your files stay on your computer. This page reads them inside this browser tab, makes no connection to any other site, and stores nothing. Closing the tab clears everything.</span></p>
-  <details class="small">
-    <summary>How your files are protected, and how to check</summary>
-    <ul>
-      <li><b>It runs on your computer.</b> The page is one file of plain HTML and JavaScript with no server behind it. You can save it and open it with no internet connection.</li>
-      <li><b>It cannot send data out.</b> The page carries a security rule that tells the browser to block every outgoing connection from it. It loads no outside fonts, scripts or images.</li>
-      <li><b>It reads only what it needs.</b> From a folder it opens only .eaf files, and from those it uses only the tiers you enter. It never reads videos or audio.</li>
-      <li><b>Nothing leaves unless you choose it.</b> Results go out only when you click Copy for Excel, Save as CSV or Save Excel check file.</li>
-      <li><b>The code is open.</b> Anyone can read this file in a text editor to confirm what it does.</li>
-      <li><b>Check it yourself.</b> Turn off Wi-Fi after the page loads and it still works. Or open the browser's developer tools, go to the Network tab, and load a folder: no requests appear.</li>
-      <li><b>Use a copy you trust.</b> Get this file only from the person or lab that maintains it, and compare its checksum with the one they publish.</li>
-    </ul>
-  </details>
+  <p>Find every utterance where coders disagree in their ELAN files.</p>
+  <p class="privacy small"><span>Your files stay on your computer. Nothing is sent anywhere or stored. <a href="#" data-about="about-privacy">How this is protected</a></span></p>
 </header>
+
+<nav class="pagetabs" role="tablist" aria-label="Pages">
+  <button type="button" role="tab" id="page-btn-tool" aria-selected="true">Compare</button>
+  <button type="button" role="tab" id="page-btn-about" aria-selected="false">About and help</button>
+</nav>
+
+<div class="page" id="page-tool">
 
 <section aria-labelledby="s1">
   <div class="step"><span class="num">1</span><h2 id="s1">Upload your folder</h2></div>
   <div id="drop">
-    <p>Upload a folder containing all the <span class="mono">.eaf</span> files you want to compare. Drop the folder here or choose it. Only the .eaf files in it are read.</p>
+    <p>Drop a folder of <span class="mono">.eaf</span> files here, or choose it.</p>
     <div class="row">
       <label class="btn primary" for="folder-input">Choose folder</label>
       <input id="folder-input" type="file" webkitdirectory multiple hidden>
@@ -234,7 +298,7 @@ button,.btn,input[type=text],select{font-size:15px}
       <button id="btn-clear" type="button">Clear all</button>
     </div>
   </div>
-  <p class="small muted">Name each file so it starts with the recording ID and ends with the coder, separated by underscores, like <span class="mono">F004_task_TM.eaf</span>. Files with the same recording ID are compared with each other.</p>
+  <p class="small muted">Files are named recording first, coder last, like <span class="mono">F004_task_TM.eaf</span>.</p>
   <div id="example-banner" class="banner example" hidden>Showing made-up example data: 2 recordings, 3 coders. Upload your own folder to replace it.</div>
   <div id="found" class="small"></div>
   <div id="errors"></div>
@@ -242,15 +306,23 @@ button,.btn,input[type=text],select{font-size:15px}
 
 <section aria-labelledby="s3">
   <div class="step"><span class="num">2</span><h2 id="s3">Enter the tiers to compare</h2></div>
-  <p class="small muted">Type the names of your project's coding tiers, separated by commas, exactly as they appear in ELAN. Or click a tier found in your files to add or remove it.</p>
-  <div class="row">
-    <label class="small" for="tier-input">Tiers</label>
+    <div class="row">
+    <label class="small lbl" for="tier-input">Coded tiers</label>
     <input type="text" id="tier-input" size="48" placeholder="for example: gesture, gaze" autocomplete="off" spellcheck="false">
   </div>
-  <div class="row"><span class="small muted" id="tiers-label">Found in your files:</span><div id="tiers" class="row"></div></div>
+  <div class="row"><span class="small muted lbl" id="tiers-label">Click to choose:</span><div id="tiers" class="row"></div></div>
   <div id="tier-warn"></div>
   <div class="row">
+    <label class="small lbl" for="utt-input">Utterance tiers <span class="muted">(optional)</span></label>
+    <input type="text" id="utt-input" size="48" placeholder="the tiers that hold what was said" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="row" id="utt-row"><span class="small muted lbl" id="utt-label">Click to choose:</span><div id="utt-tiers" class="row"></div></div>
+  <p class="small muted" id="utt-why"></p>
+  <div id="utt-warn"></div>
+  <div class="row">
     <label class="check"><input type="checkbox" id="opt-case"> Ignore capital letters in codes</label>
+    <label class="check"><input type="checkbox" id="opt-prefix"> Codes must start with their tier's last three letters</label>
+    <label class="check" for="opt-ov">Overlap needed for a match <input type="number" id="opt-ov" min="1" max="100" step="5" value="100" inputmode="numeric"> %</label>
   </div>
 </section>
 
@@ -266,7 +338,6 @@ button,.btn,input[type=text],select{font-size:15px}
 
   <div class="block">
     <h3>Recording by recording</h3>
-    <p class="small muted">Click a recording to open it. Inside, findings are in two groups that match the two counts on the button: <b>Disagreements</b> and <b>Unmatched</b>. Unmatched has three columns: different timing, different tier, and missing. Every card starts with the time stamp, then what each coder has and the tier.</p>
     <div class="row">
       <label class="small" for="f-issue">Show</label>
       <select id="f-issue">
@@ -286,22 +357,18 @@ button,.btn,input[type=text],select{font-size:15px}
       <button id="btn-save" type="button" hidden>Save as CSV</button>
       <button id="btn-xlsx" type="button" class="primary" hidden>Save Excel check file</button>
     </div>
-    <p class="small muted" id="xlsx-note" hidden>The Excel check file holds every annotation and every utterance, with the counts written as Excel formulas, so anyone can verify the results in Excel.</p>
+    <div id="side-bar" class="banner side-banner" hidden><b>Side-by-side with ELAN.</b> Put ELAN on one half of the screen and this window on the other. <a href="#" data-about="about-side">Full steps</a></div>
+    <div class="row view-row">
+      <button type="button" id="btn-side" aria-pressed="false">Side-by-side with ELAN</button>
+      <span class="small muted" id="side-hint">A narrow layout for working next to ELAN.</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="How to view the findings">
+      <button type="button" role="tab" id="tab-board" aria-selected="true">By type</button>
+      <button type="button" role="tab" id="tab-steps" aria-selected="false">Steps in time order</button>
+      <button type="button" role="tab" id="tab-ctx" aria-selected="false">Per utterance</button>
+    </div>
     <div id="rec-list" class="rec-list"></div>
   </div>
-
-  <details>
-    <summary>How utterances are matched</summary>
-    <ul class="small">
-      <li>Two annotations are the same utterance only when the recording, tier, begin time and end time are identical. This suits projects where every coder starts from the same pre-segmented file.</li>
-      <li><b>Disagreement</b>: the coders who annotated the utterance did not all give it the same code.</li>
-      <li><b>Different tier</b>: coders have an annotation with the same times, but on different tiers.</li>
-      <li><b>Different timing</b>: same tier, and the begin or the end time is the same, but not both.</li>
-      <li><b>Missing</b>: at least one coder of that recording has no annotation that pairs with it.</li>
-      <li>The <b>unmatched</b> count on each recording adds up different tier, different timing and missing.</li>
-      <li>Annotations without a time alignment are skipped. Only the tiers you enter are compared, and other tiers are ignored.</li>
-    </ul>
-  </details>
 
   <div class="block">
     <h3>Most common disagreements</h3>
@@ -309,7 +376,97 @@ button,.btn,input[type=text],select{font-size:15px}
     <div class="scroll"><table id="conf-table"><thead><tr><th>One code</th><th>Other code</th><th class="num-cell">Times</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
-<p class="small muted">Version 1.5, 13 November 2026. Created by Taylor G. Morales Long. If you use this tool in your research, please cite it: Morales, T. (2026). <i>Coder Compare</i> (Version 1.5) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://https://doi.org/10.5281/zenodo.24209637</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
+</div>
+
+<div class="page" id="page-about" hidden>
+<section aria-labelledby="a1">
+  <h2 id="a1">What it finds</h2>
+  <p>Coder Compare reads every coder's ELAN files for the same recordings and lists each utterance where they differ. It never changes your files: all corrections are made in ELAN.</p>
+  <ul class="small">
+    <li><b>Disagreement</b>: the coders annotated the same utterance but gave it different codes.</li>
+    <li><b>Different tier</b>: the coders annotated the same stretch of time on different tiers.</li>
+    <li><b>Different timing</b>: the coders' annotations on the same tier start or end at different times.</li>
+    <li><b>Missing</b>: some coders have an annotation that others do not.</li>
+  </ul>
+  <p class="small">Different tier, different timing and missing are counted together as <b>unmatched</b>.</p>
+  <p class="small">If a recording has files from only one coder so far, its annotations are still read and listed by time at the end of the results, in the same card style. The Per utterance view shows the utterance each is tied to. They are compared once another coder's files are added.</p>
+</section>
+
+<section aria-labelledby="a2">
+  <h2 id="a2">How to use it</h2>
+  <ol class="small about-list">
+    <li><b>Name your files</b> so each starts with the recording ID and ends with the coder, separated by underscores, like <span class="mono">F004_task_TM.eaf</span>. Files with the same recording ID are compared with each other.</li>
+    <li><b>Upload the folder</b> that holds them. Only the .eaf files in it are read.</li>
+    <li><b>Choose the coded tiers</b> to compare by clicking them, or type their names separated by commas, exactly as they appear in ELAN.</li>
+    <li><b>Choose the utterance tiers</b> (optional): the tiers that hold what was said. They are used only by the Per utterance view. They are picked for you when your coded tiers are attached to them in ELAN, or when a tier looks like speech. Click to add or remove one.</li>
+    <li><b>Read the results</b> recording by recording, fix each finding in ELAN, and save the Excel check file if you want to verify the counts.</li>
+  </ol>
+  <h3>Options</h3>
+  <ul class="small">
+    <li><b>Ignore capital letters in codes</b>: treats <span class="mono">CON</span> and <span class="mono">con</span> as the same code.</li>
+    <li><b>Codes must start with their tier's last three letters</b>: tick this when your codes name their tier, such as <span class="mono">CHI:CON</span> on a tier ending in <span class="mono">chi</span>. A code on a tier it does not match is then listed as Different tier, not as a disagreement. It is ticked for you when your files follow this pattern.</li>
+    <li><b>Overlap needed for a match</b>: at 100%, two annotations are the same utterance only when their times are identical. Set it to the overlap you use for Cohen's kappa in ELAN, measured as a share of the longer annotation, to pair annotations the same way.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="a3">
+  <h2 id="a3">The three views</h2>
+  <ul class="small">
+    <li><b>By type</b>: findings grouped into Disagreements and Unmatched, with Unmatched split into different timing, different tier and missing. Each card starts with the time stamp, then what each coder has and the tier.</li>
+    <li><b>Steps in time order</b>: one step per utterance that needs fixing, in the order they occur. Click a step to tick it off. Ticks are not saved when the page is closed.</li>
+    <li><b>Per utterance</b>: each finding next to the utterance it is tied to, with the utterances just before and after it in bold. The text comes from one coder's file, named at the top of the list.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="about-side">
+  <h2 id="about-side">Working side by side with ELAN</h2>
+  <p class="small">Click <b>Side-by-side with ELAN</b> in the results for a narrow layout, then:</p>
+  <ol class="small about-list">
+        <li>Open the recording's <span class="mono">.eaf</span> file in ELAN.</li>
+        <li>Put ELAN on one half of the screen and this window on the other. On Windows, press the Windows key with the left or right arrow. On a Mac, hold the pointer over the green button at the top left of a window and choose a side.</li>
+        <li>For each finding, click the time code box under the video in ELAN, type the time shown here, and press Enter. ELAN jumps to that moment.</li>
+        <li>Make the correction in ELAN. This page never changes your files.</li>
+      </ol>
+</section>
+
+<section aria-labelledby="a5">
+  <h2 id="a5">How utterances are matched</h2>
+  <ul class="small">
+      <li>Two annotations are the same utterance only when the recording, tier, begin time and end time are identical, unless you lower the overlap setting in step 2. This suits projects where every coder starts from the same pre-segmented file.</li>
+      <li><b>Disagreement</b>: the coders who annotated the utterance did not all give it the same code.</li>
+      <li><b>Different tier</b>: coders have an annotation with the same times, but on different tiers. With the tier-letters option on, it also covers a code whose first three letters do not match the last three letters of its tier.</li>
+      <li><b>Different timing</b>: same tier, and the begin or the end time is the same, but not both, and the overlap is below the setting in step 2.</li>
+      <li><b>Missing</b>: at least one coder of that recording has no annotation that pairs with it.</li>
+      <li>The <b>unmatched</b> count on each recording adds up different tier, different timing and missing.</li>
+      <li>Annotations without a time alignment are skipped. Only the tiers you enter are compared, and other tiers are ignored.</li>
+    </ul>
+</section>
+
+<section aria-labelledby="a6">
+  <h2 id="a6">Checking the results in Excel</h2>
+  <p class="small">Save the Excel check file to get a workbook that holds every annotation and every utterance, with the counts written as Excel formulas, so anyone can verify the results in Excel. Its Summary sheet recounts agreement straight from the raw annotations. Coder Compare is for finding and fixing problems; report reliability results from ELAN.</p>
+</section>
+
+<section aria-labelledby="about-privacy">
+  <h2 id="about-privacy">How your files are protected, and how to check</h2>
+  <div class="small"><ul>
+      <li><b>It runs on your computer.</b> The page is one file of plain HTML and JavaScript with no server behind it. You can save it and open it with no internet connection.</li>
+      <li><b>It cannot send data out.</b> The page carries a security rule that tells the browser to block every outgoing connection from it. It loads no outside fonts, scripts or images.</li>
+      <li><b>It reads only what it needs.</b> From a folder it opens only .eaf files, and from those it uses only the tiers named in step 2. It never reads videos or audio. Utterance text is shown on screen only and is never put in the files you save.</li>
+      <li><b>Nothing leaves unless you choose it.</b> Results go out only when you click Copy for Excel, Save as CSV or Save Excel check file.</li>
+      <li><b>The code is open.</b> Anyone can read this file in a text editor to confirm what it does.</li>
+      <li><b>Check it yourself.</b> Turn off Wi-Fi after the page loads and it still works. Or open the browser's developer tools, go to the Network tab, and load a folder: no requests appear.</li>
+      <li><b>Use a copy you trust.</b> Get this file only from the person or lab that maintains it, and compare its checksum with the one they publish.</li>
+    </ul></div>
+</section>
+
+<section aria-labelledby="a8">
+  <h2 id="a8">Credit and citation</h2>
+  <p class="small">Version 1.15, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
+  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.15) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
+</section>
+</div>
+<p class="small muted foot">Coder Compare version 1.15, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -368,9 +525,10 @@ var CC = (function(){
     var rf = doc.getElementsByTagName('REF_ANNOTATION');
     for (i = 0; i < rf.length; i++) refOf[rf[i].getAttribute('ANNOTATION_ID')] = rf[i].getAttribute('ANNOTATION_REF');
     function resolve(id){ var n = 0; while (id && !times[id] && n++ < 50) id = refOf[id]; return times[id] || null; }
-    var out = [], skipped = 0, tiers = doc.getElementsByTagName('TIER');
+    var out = [], skipped = 0, tiers = doc.getElementsByTagName('TIER'), parents = {};
     for (i = 0; i < tiers.length; i++){
       var tid = tiers[i].getAttribute('TIER_ID');
+      if (tiers[i].getAttribute('PARENT_REF')) parents[tid] = tiers[i].getAttribute('PARENT_REF');
       var kinds = ['ALIGNABLE_ANNOTATION', 'REF_ANNOTATION'];
       for (var k = 0; k < kinds.length; k++){
         var list = tiers[i].getElementsByTagName(kinds[k]);
@@ -384,16 +542,26 @@ var CC = (function(){
         }
       }
     }
-    return {annotations: out, skipped: skipped};
+    return {annotations: out, skipped: skipped, parents: parents};
   }
   function guessMeta(name){
     var base = name.replace(/^.*[\\\/]/, '').replace(/\.(eaf|txt|tsv|xml)$/i, '');
     var toks = base.split(/[_\s]+/).filter(Boolean);
     return {rec: toks[0] || base, coder: toks.length > 1 ? toks[toks.length - 1] : ''};
   }
+  /* Optional rule: a code's first three letters must match the last three letters of its tier (CHI:CON belongs on a tier ending in chi) */
+  function tierSuffix(tier){ return String(tier).replace(/[^A-Za-z]/g, '').slice(-3).toLowerCase(); }
+  function fits(tier, code){ var c = String(code).replace(/\s+/g, ' ').trim(); return c === '' || c === '(blank)' || c.slice(0, 3).toLowerCase() === tierSuffix(tier); }
   function compare(anns, meta, tierSet, opts){
     opts = opts || {};
+    /* Overlap needed for a match, as ELAN defines it for modified Cohen's kappa: a percentage of the longer of the two annotations. 100 means identical times. */
+    var P = Number(opts.overlap); P = P >= 1 && P <= 100 ? P : 100;
+    function ratio(x, y){ if (x.b === y.b && x.e === y.e) return 1; var longer = Math.max(x.e - x.b, y.e - y.b); return longer > 0 ? Math.max(0, Math.min(x.e, y.e) - Math.max(x.b, y.b)) / longer : 0; }
+    function enough(x, y){ return 100 * ratio(x, y) >= P - 1e-9; }
     var norm = function(c){ var x = c.replace(/\s+/g, ' ').trim(); return opts.ignoreCase ? x.toLowerCase() : x; };
+    var rule = !!opts.tierPrefix;
+    /* Under the rule the first three letters say which tier a code is for, so codes are compared on what follows them */
+    var codeKey = function(c){ var n = norm(c); return rule && n !== '(blank)' ? n.slice(3) : n; };
     var codersOf = {}, units = {}, order = [], used = 0, noMeta = 0, usedList = [];
     anns.forEach(function(a){
       if (!tierSet[a.tier]) return;
@@ -433,17 +601,23 @@ var CC = (function(){
       rows.forEach(function(r){ if (r.mixed){ r.pure = false; } });
     }
     mergeBy(function(r){ return [r.rec, r.b, r.e].join(SEP); }, function(x, y){ return x.tier !== y.tier; });
+    /* Below 100%, annotations on the same tier that overlap enough are the same utterance */
+    if (P < 100) mergeBy(function(r){ return [r.rec, r.tier].join(SEP); }, function(x, y){ return enough(x, y); });
     mergeBy(function(r){ return [r.rec, r.tier, r.b].join(SEP); }, function(x, y){ return x.e !== y.e; });
     mergeBy(function(r){ return [r.rec, r.tier, r.e].join(SEP); }, function(x, y){ return x.b !== y.b; });
     rows = rows.filter(function(r){ return !r.dead; });
     rows.forEach(function(r){
       var all = Object.keys(codersOf[r.rec]).sort(), present = Object.keys(r.cells);
-      var tiers = {}, spans = {}, codes = {}, minB = Infinity, maxE = -Infinity;
-      present.forEach(function(c){ var x = r.cells[c]; tiers[x.tier] = 1; spans[x.b + '-' + x.e] = 1; codes[norm(x.code)] = 1; minB = Math.min(minB, x.b); maxE = Math.max(maxE, x.e); });
+      var tiers = {}, spans = {}, codes = {}, minB = Infinity, maxB = -Infinity, minE = Infinity, maxE = -Infinity;
+      present.forEach(function(c){ var x = r.cells[c]; tiers[x.tier] = 1; spans[x.b + '-' + x.e] = 1; codes[codeKey(x.code)] = 1; minB = Math.min(minB, x.b); maxB = Math.max(maxB, x.b); minE = Math.min(minE, x.e); maxE = Math.max(maxE, x.e); });
       r.missing = all.filter(function(c){ return !r.cells[c]; });
       r.labels = [];
-      if (Object.keys(tiers).length > 1) r.labels.push('Different tier');
-      if (Object.keys(spans).length > 1) r.labels.push('Different timing');
+      r.misfit = rule ? present.filter(function(c){ return !fits(r.cells[c].tier, r.cells[c].code); }) : [];
+      if (Object.keys(tiers).length > 1 || r.misfit.length) r.labels.push('Different tier');
+      var lowest = 1;
+      for (var pi = 0; pi < present.length; pi++) for (var pj = pi + 1; pj < present.length; pj++) lowest = Math.min(lowest, ratio(r.cells[present[pi]], r.cells[present[pj]]));
+      r.minOverlap = Math.floor(lowest * 100 + 1e-9);
+      if (Object.keys(spans).length > 1 && 100 * lowest < P - 1e-9) r.labels.push('Different timing');
       if (r.missing.length) r.labels.push('Missing');
       if (Object.keys(codes).length > 1) r.labels.push('Different code');
       r.tiers = Object.keys(tiers).sort(); r.b = minB; r.e = maxE;
@@ -458,17 +632,45 @@ var CC = (function(){
       return s;
     });
     var conf = {};
-    order.forEach(function(u){
-      var cs = Object.keys(u.by).sort();
+    rows.forEach(function(r){
+      var cs = Object.keys(r.cells).sort();
       for (var i = 0; i < cs.length; i++) for (var j = i + 1; j < cs.length; j++){
-        if (norm(u.by[cs[i]]) === norm(u.by[cs[j]])) continue;
-        var two = [u.by[cs[i]], u.by[cs[j]]].sort(), ck = two.join(SEP);
+        var x = r.cells[cs[i]], y = r.cells[cs[j]];
+        if (x.tier !== y.tier || !enough(x, y) || codeKey(x.code) === codeKey(y.code)) continue;
+        var two = [x.code, y.code].sort(), ck = two.join(SEP);
         conf[ck] = conf[ck] || {x: two[0], y: two[1], n: 0}; conf[ck].n++;
       }
     });
     var confList = Object.keys(conf).map(function(k){ return conf[k]; }).sort(function(x, y){ return y.n - x.n || (x.x < y.x ? -1 : 1); });
     var coders = {}; perRec.forEach(function(s){ s.coders.forEach(function(c){ coders[c] = 1; }); });
-    return {rows: rows, perRec: perRec, usedList: usedList, ignoreCase: !!opts.ignoreCase, confusions: confList, coders: Object.keys(coders).sort(), singles: singles, used: used, noMeta: noMeta, labels: LABELS};
+    return {rows: rows, perRec: perRec, usedList: usedList, ignoreCase: !!opts.ignoreCase, overlap: P, tierPrefix: rule, confusions: confList, coders: Object.keys(coders).sort(), singles: singles, used: used, noMeta: noMeta, labels: LABELS};
+  }
+  /* What was said: for each recording, the utterances on the named tiers in time order, taken from one coder's file */
+  function context(anns, meta, uttSet){
+    var by = {};
+    anns.forEach(function(a){
+      if (!uttSet[a.tier]) return;
+      var m = meta[a.source]; if (!m || !m.rec || !m.coder) return;
+      ((by[m.rec] = by[m.rec] || {})[m.coder] = by[m.rec][m.coder] || []).push({b: a.b, e: a.e, tier: a.tier, text: a.code});
+    });
+    var out = {};
+    Object.keys(by).forEach(function(rec){
+      var coder = Object.keys(by[rec]).sort().sort(function(x, y){ return by[rec][y].length - by[rec][x].length; })[0];
+      out[rec] = {from: coder, list: by[rec][coder].sort(function(x, y){ return x.b - y.b || x.e - y.e || (x.tier < y.tier ? -1 : 1); })};
+    });
+    return out;
+  }
+  /* The utterance a finding is tied to: the one that overlaps its time span most, on the preferred tier when there is one */
+  function findUtterance(list, b, e, prefer){
+    var best = -1, bestOv = 0, bestPref = -1, bestPrefOv = 0;
+    for (var i = 0; i < list.length; i++){
+      var u = list[i], ov = Math.min(u.e, e) - Math.max(u.b, b);
+      if (u.b === b && u.e === e) ov = Math.max(ov, 1);
+      if (ov <= 0) continue;
+      if (ov > bestOv){ bestOv = ov; best = i; }
+      if (prefer && u.tier === prefer && ov > bestPrefOv){ bestPrefOv = ov; bestPref = i; }
+    }
+    return bestPref >= 0 ? bestPref : best;
   }
   function fmt(ms){
     var s = Math.floor(ms / 1000), m = ms % 1000, p = function(n, w){ n = String(n); while (n.length < w) n = '0' + n; return n; };
@@ -476,6 +678,7 @@ var CC = (function(){
   }
   function exampleData(){
     var anns = [], meta = {};
+    var said = {child: ['Is it a dog?', 'I do not know.', 'It has four legs.', 'A cat!', 'Can you say it again?', 'It barks.', 'Is it big?'], adult: ['What do you think it is?', 'Good guess!', 'Listen to the clue again.', 'It lives in a house.', 'Why do you think that?', 'Yes, that is right!', 'Take your time.', 'Here is another clue.']};
     var codes = {child: ['CHI:ANS', 'CHI:ASK', 'CHI:OTH'], adult: ['ADU:ASK', 'ADU:PRAISE', 'ADU:EXPLAIN', 'ADU:OTH']};
     var seed = 7; function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
     ['R01', 'R02'].forEach(function(rec){
@@ -484,7 +687,8 @@ var CC = (function(){
       for (var i = 0; i < 40; i++){
         var tier = rnd() < 0.4 ? 'child' : 'adult', dur = 600 + Math.round(rnd() * 1800), b = t, e = t + dur;
         t = e + Math.round(rnd() * 900);
-        var base = codes[tier][Math.floor(rnd() * codes[tier].length)];
+        var base = codes[tier][Math.floor(rnd() * codes[tier].length)], text = said[tier][i % said[tier].length];
+        coders.forEach(function(c){ anns.push({source: rec + '_demo_' + c + '.eaf', tier: tier + ' speech', b: b, e: e, code: text, raw: text}); });
         coders.forEach(function(c){
           var roll = rnd(), a = {source: rec + '_demo_' + c + '.eaf', tier: tier, b: b, e: e, code: base};
           if (roll < 0.12) a.code = codes[tier][Math.floor(rnd() * codes[tier].length)];
@@ -495,7 +699,7 @@ var CC = (function(){
         });
       }
     });
-    return {annotations: anns, meta: meta};
+    return {annotations: anns, meta: meta, parents: {child: 'child speech', adult: 'adult speech'}};
   }
 
   /* ---------- Excel workbook, written by hand so no outside library is needed ---------- */
@@ -563,7 +767,7 @@ var CC = (function(){
   }
   function buildWorkbook(R, meta, info){
     var Y = function(test){ return 'IF(' + test + ',"Yes","")'; };
-    var coders = R.coders, K = coders.length, ic = R.ignoreCase;
+    var coders = R.coders, K = coders.length, ic = R.ignoreCase, ovl = R.overlap || 100, rule = !!R.tierPrefix;
     var same = function(a, b){ return ic ? a + '=' + b : 'EXACT(' + a + ',' + b + ')'; };
     // Files
     var fileNames = Object.keys(meta).filter(function(f){ return R.usedList.some(function(a){ return a.source === f; }); }).sort();
@@ -572,7 +776,7 @@ var CC = (function(){
     fileNames.forEach(function(f, i){ files.push([f, meta[f].rec, meta[f].coder, {f: "COUNTIF(Annotations!$H$2:$H$" + lastA + ",A" + (i + 2) + ")"}]); });
     // Annotations
     var anns = R.usedList.slice().sort(function(x, y){ return x.rec < y.rec ? -1 : x.rec > y.rec ? 1 : x.b - y.b || x.e - y.e || (x.tier < y.tier ? -1 : x.tier > y.tier ? 1 : x.coder < y.coder ? -1 : 1); });
-    var A = [['Recording', 'Coder', 'Tier', 'Begin (ms)', 'End (ms)', 'Begin time', 'Code', 'File', 'Coders on this recording', 'Coders with the same tier and times', 'Of those, coders with the same code', 'Status']];
+    var A = [['Recording', 'Coder', 'Tier', 'Begin (ms)', 'End (ms)', 'Begin time', 'Code', 'File', 'Coders on this recording', 'Coders with the same tier and times', 'Of those, coders with the same code', 'Status'].concat(rule ? ['Code fits its tier'] : [])];
     var rng = function(c){ return '$' + c + '$2:$' + c + '$' + lastA; }, heavy = !ic && nA <= 6000;
     anns.forEach(function(a, i){
       var r = i + 2, base = rng('A') + ',A' + r + ',' + rng('C') + ',C' + r + ',' + rng('D') + ',D' + r + ',' + rng('E') + ',E' + r;
@@ -580,7 +784,8 @@ var CC = (function(){
         {f: 'COUNTIF(Files!$B$2:$B$' + lastF + ',A' + r + ')'},
         {f: 'COUNTIFS(' + base + ')'},
         {f: heavy ? 'SUMPRODUCT((' + rng('A') + '=A' + r + ')*(' + rng('C') + '=C' + r + ')*(' + rng('D') + '=D' + r + ')*(' + rng('E') + '=E' + r + ')*EXACT(' + rng('G') + ',G' + r + '))' : 'COUNTIFS(' + base + ',' + rng('G') + ',G' + r + ')'},
-        {f: 'IF(J' + r + '>=I' + r + ',IF(K' + r + '>=J' + r + ',"Agree","Different code"),"Unmatched")'}]);
+        {f: (rule ? 'IF(COUNTIFS(' + base + ',' + rng('M') + ',"No")>0,"Unmatched",' : '') + 'IF(J' + r + '>=I' + r + ',IF(K' + r + '>=J' + r + ',"Agree","Different code"),"Unmatched")' + (rule ? ')' : '')}]
+        .concat(rule ? [{f: 'IF(OR(G' + r + '="(blank)",LOWER(LEFT(G' + r + ',3))="' + tierSuffix(a.tier) + '"),"Yes","No")'}] : []));
     });
     // Utterances
     var c0 = 4, cCode = c0, cTier = c0 + K, cBeg = c0 + 2 * K, cEnd = c0 + 3 * K, cFlag = c0 + 4 * K;
@@ -596,16 +801,20 @@ var CC = (function(){
       coders.forEach(function(c){ line.push(row.cells[c] ? row.cells[c].tier : ''); });
       coders.forEach(function(c){ line.push(row.cells[c] ? row.cells[c].b : ''); });
       coders.forEach(function(c){ line.push(row.cells[c] ? row.cells[c].e : ''); });
-      var tierPairs = [], codePairs = [];
+      var tierPairs = [], codePairs = [], timePairs = [];
+      if (rule) coders.forEach(function(c, x){ if (!row.cells[c]) return; var k = colName(cCode + x) + r; tierPairs.push('AND(' + k + '<>"",' + k + '<>"n/a",' + k + '<>"(blank)",LOWER(LEFT(' + k + ',3))<>"' + tierSuffix(row.cells[c].tier) + '")'); });
+      var part = function(k){ return rule ? 'MID(' + k + ',4,999)' : k; };
       for (var x = 0; x < K; x++) for (var y = x + 1; y < K; y++){
         var t1 = colName(cTier + x) + r, t2 = colName(cTier + y) + r, k1 = colName(cCode + x) + r, k2 = colName(cCode + y) + r;
         tierPairs.push('AND(' + t1 + '<>"",' + t2 + '<>"",' + t1 + '<>' + t2 + ')');
-        codePairs.push('AND(' + k1 + '<>"",' + k2 + '<>"",' + k1 + '<>"n/a",' + k2 + '<>"n/a",NOT(' + same(k1, k2) + '))');
+        var b1 = colName(cBeg + x) + r, b2 = colName(cBeg + y) + r, e1 = colName(cEnd + x) + r, e2 = colName(cEnd + y) + r;
+        timePairs.push('AND(' + b1 + '<>"",' + b2 + '<>"",OR(' + b1 + '<>' + b2 + ',' + e1 + '<>' + e2 + '),100*MAX(0,MIN(' + e1 + ',' + e2 + ')-MAX(' + b1 + ',' + b2 + '))<' + ovl + '*MAX(' + e1 + '-' + b1 + ',' + e2 + '-' + b2 + '))');
+        codePairs.push('AND(' + k1 + '<>"",' + k2 + '<>"",' + k1 + '<>"n/a",' + k2 + '<>"n/a",NOT(' + same(part(k1), part(k2)) + '))');
       }
       var fM = colName(cFlag) + r, fT = colName(cFlag + 1) + r, fTi = colName(cFlag + 2) + r, fC = colName(cFlag + 3) + r;
       line.push({f: Y('COUNTBLANK(' + block(cCode, r) + ')>0')},
-        {f: K > 1 ? Y('OR(' + tierPairs.join(',') + ')') : '""'},
-        {f: Y('OR(MAX(' + block(cBeg, r) + ')<>MIN(' + block(cBeg, r) + '),MAX(' + block(cEnd, r) + ')<>MIN(' + block(cEnd, r) + '))')},
+        {f: tierPairs.length ? Y('OR(' + tierPairs.join(',') + ')') : '""'},
+        {f: K > 1 ? Y('OR(' + timePairs.join(',') + ')') : '""'},
         {f: K > 1 ? Y('OR(' + codePairs.join(',') + ')') : '""'},
         {f: 'IF(OR(' + fM + '="Yes",' + fT + '="Yes",' + fTi + '="Yes"),"Unmatched",IF(' + fC + '="Yes","Disagreement","Agree"))'});
       U.push(line);
@@ -617,8 +826,8 @@ var CC = (function(){
       var r = i + 2, rec = 'A' + r, cnt = function(ci, val){ return 'COUNTIFS(' + uR(0) + ',' + rec + ',' + uR(ci) + ',"' + val + '")'; };
       S.push([sm.rec, {f: 'COUNTIF(Files!$B$2:$B$' + lastF + ',' + rec + ')'}, {f: 'COUNTIF(' + uR(0) + ',' + rec + ')'}, {f: cnt(cFlag + 4, 'Agree')}, {f: 'IF(C' + r + '=0,0,ROUND(100*D' + r + '/C' + r + ',1))'},
         {f: cnt(cFlag + 3, 'Yes')}, {f: cnt(cFlag + 2, 'Yes')}, {f: cnt(cFlag + 1, 'Yes')}, {f: cnt(cFlag, 'Yes')}, {f: 'G' + r + '+H' + r + '+I' + r},
-        {f: 'COUNTIFS(Annotations!' + rng('A') + ',' + rec + ',Annotations!' + rng('L') + ',"Agree")/B' + r}, {f: 'IF(K' + r + '=D' + r + ',"OK","Look into this")'},
-        {f: cnt(cFlag + 4, 'Disagreement')}, {f: 'COUNTIFS(Annotations!' + rng('A') + ',' + rec + ',Annotations!' + rng('L') + ',"Different code")/B' + r}, {f: 'IF(N' + r + '=M' + r + ',"OK","Look into this")'}]);
+        {f: 'COUNTIFS(Annotations!' + rng('A') + ',' + rec + ',Annotations!' + rng('L') + ',"Agree")/B' + r}, {f: 'IF(K' + r + '=D' + r + ',"OK",' + (ovl < 100 ? '"Not comparable: overlap setting is below 100%"' : '"Look into this"') + ')'},
+        {f: cnt(cFlag + 4, 'Disagreement')}, {f: 'COUNTIFS(Annotations!' + rng('A') + ',' + rec + ',Annotations!' + rng('L') + ',"Different code")/B' + r}, {f: 'IF(N' + r + '=M' + r + ',"OK",' + (ovl < 100 ? '"Not comparable: overlap setting is below 100%"' : '"Look into this"') + ')'}]);
     });
     var lastS = S.length, tot = ['Total', ''];
     'CDEFGHIJKLMNO'.split('').forEach(function(c){ tot.push(c === 'E' ? {f: 'IF(C' + (lastS + 1) + '=0,0,ROUND(100*D' + (lastS + 1) + '/C' + (lastS + 1) + ',1))'} : c === 'L' || c === 'O' ? '' : {f: 'SUM(' + c + '2:' + c + lastS + ')'}); });
@@ -629,7 +838,8 @@ var CC = (function(){
       var cs = Object.keys(row.cells).sort();
       for (var x = 0; x < cs.length; x++) for (var y = x + 1; y < cs.length; y++){
         var a = row.cells[cs[x]].code.replace(/\s+/g, ' ').trim(), b = row.cells[cs[y]].code.replace(/\s+/g, ' ').trim();
-        if ((ic ? a.toLowerCase() : a) === (ic ? b.toLowerCase() : b)) continue;
+        var ka = rule && a !== '(blank)' ? a.slice(3) : a, kb = rule && b !== '(blank)' ? b.slice(3) : b;
+        if ((ic ? ka.toLowerCase() : ka) === (ic ? kb.toLowerCase() : kb)) continue;
         var k = [cs[x], a, cs[y], b].join(SEP); pc[k] = (pc[k] || 0) + 1;
       }
     });
@@ -640,7 +850,7 @@ var CC = (function(){
       P.push([q[0], q[1], q[2], q[3], {f: 'SUMPRODUCT(' + both + '*(' + uR(cFlag + 1) + '="")*(' + uR(cFlag + 2) + '=""))'}, {f: 'SUMPRODUCT(' + both + ')'}]);
     });
     // Read me
-    var note = [[{bold: true, v: 'Coder Compare: Excel check file'}], ['Made ' + info.date + ' with Coder Compare version ' + info.version + ' (https://doi.org/10.5281/zenodo.24209256). Tiers compared: ' + info.tiers.join(', ') + '. Capital letters in codes: ' + (ic ? 'ignored' : 'count as different') + '.'], [''],
+    var note = [[{bold: true, v: 'Coder Compare: Excel check file'}], ['Made ' + info.date + ' with Coder Compare version ' + info.version + ' (https://doi.org/10.5281/zenodo.24209256). Tiers compared: ' + info.tiers.join(', ') + '. Capital letters in codes: ' + (ic ? 'ignored' : 'count as different') + '. Overlap needed for a match: ' + (ovl < 100 ? ovl + '% of the longer annotation' : '100%, times must be identical') + '. Codes must start with their tier\'s last three letters: ' + (rule ? 'yes' : 'no') + '.'], [''],
       [{bold: true, v: 'What each sheet is'}],
       ['Summary: counts per recording. Every number is an Excel formula that counts rows on the other sheets, so you can click a cell to see how it was worked out.'],
       ['Utterances: one row per utterance, with every coder side by side. The Missing, Different tier, Different timing, Different code and Group columns are formulas that read the coder cells in the same row.'],
@@ -653,11 +863,12 @@ var CC = (function(){
       ['3. To compare with the page, the Group column on Utterances gives the two counts on each recording button: Disagreement and Unmatched.'],
       ['4. Change a code or a time on Annotations or Utterances and the formulas update, so you can test what a correction would do.'], [''],
       [{bold: true, v: 'Good to know'}],
-      ['Two annotations count as the same utterance only when the recording, tier, begin time and end time are identical.'],
+      [ovl < 100 ? 'The overlap setting was ' + ovl + '%. On the Utterances sheet, annotations on the same tier count as the same utterance when their overlap is at least ' + ovl + '% of the longer one, the way ELAN measures it for modified Cohen\'s kappa. The Annotations sheet still requires identical times, so the Summary Check columns cannot be compared in this file. Set the overlap to 100 and save again to get the independent check.' : 'Two annotations count as the same utterance only when the recording, tier, begin time and end time are identical.'],
       ['The pairing on the Utterances sheet (which annotations share a row when timing or tier differs) is done by the tool. The Annotations sheet does not depend on it.'],
       ['An utterance with more than one problem is one row here but appears as more than one card on the page.'],
+      [rule ? 'The tier rule was on: a code whose first three letters do not match the last three letters of its tier counts as Different tier, and codes are compared on what follows those three letters. Each formula that checks this has the tier\'s last three letters written into it.' : ''],
       [heavy || ic ? 'Excel compares tier and recording names without regard to capital letters.' : 'This file is large, so the same-code count on Annotations uses COUNTIFS, which ignores capital letters in codes.']];
-    var sheets = [['Read me', note, [120], false], ['Summary', S, [12, 8, 11, 13, 12, 26, 16, 14, 10, 30, 36, 14, 18, 40, 14], false], ['Utterances', U, head.map(function(h, i){ return i < 2 ? 13 : 15; }), true], ['Annotations', A, [11, 8, 14, 11, 11, 13, 14, 34, 22, 32, 32, 15], true], ['Code pairs', P, [9, 20, 9, 20, 30, 36], true], ['Files', files, [40, 12, 8, 32], false]];
+    var sheets = [['Read me', note, [120], false], ['Summary', S, [12, 8, 11, 13, 12, 26, 16, 14, 10, 30, 36, 14, 18, 40, 14], false], ['Utterances', U, head.map(function(h, i){ return i < 2 ? 13 : 15; }), true], ['Annotations', A, [11, 8, 14, 11, 11, 13, 14, 34, 22, 32, 32, 15, 18], true], ['Code pairs', P, [9, 20, 9, 20, 30, 36], true], ['Files', files, [40, 12, 8, 32], false]];
     var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
     var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
     var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
@@ -675,7 +886,7 @@ var CC = (function(){
       {name: '_rels/.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
       {name: 'xl/workbook.xml', text: wb}, {name: 'xl/_rels/workbook.xml.rels', text: rels}, {name: 'xl/styles.xml', text: styles}].concat(out));
   }
-  return {parseExport: parseExport, parseEaf: parseEaf, guessMeta: guessMeta, compare: compare, fmt: fmt, exampleData: exampleData, buildWorkbook: buildWorkbook};
+  return {parseExport: parseExport, parseEaf: parseEaf, guessMeta: guessMeta, compare: compare, fits: fits, context: context, findUtterance: findUtterance, fmt: fmt, exampleData: exampleData, buildWorkbook: buildWorkbook};
 })();
 if (typeof module !== 'undefined') module.exports = CC;
 </script>
@@ -683,7 +894,7 @@ if (typeof module !== 'undefined') module.exports = CC;
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var state = {anns: [], meta: {}, tiers: {}, typed: [], example: false, result: null, errors: [], open: {}};
+  var state = {parents: {}, uttTyped: [], uttUser: null, anns: [], meta: {}, tiers: {}, typed: [], example: false, result: null, errors: [], open: {}, view: 'board', done: {}};
   var saver = null;
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
@@ -704,6 +915,8 @@ if (typeof module !== 'undefined') module.exports = CC;
     Object.keys(state.tiers).forEach(function(t){ if (t.trim().toLowerCase() === want) hit = t; });
     return hit;
   }
+  function rootOf(tier){ var seen = {}; while (state.parents[tier] && !seen[tier]){ seen[tier] = 1; tier = state.parents[tier]; } return tier; }
+  function selectedUtt(){ var set = {}; state.uttTyped.forEach(function(n){ var t = findTier(n); if (t) set[t] = 1; }); return set; }
   function selected(){ var set = {}; state.typed.forEach(function(n){ var t = findTier(n); if (t) set[t] = 1; }); return set; }
 
   function renderSetup(){
@@ -717,12 +930,42 @@ if (typeof module !== 'undefined') module.exports = CC;
     $('tiers').innerHTML = tn.map(function(t, i){
       return '<button type="button" class="tier-chip" id="tier-' + i + '" data-tier="' + esc(t) + '" aria-pressed="' + (sel[t] ? 'true' : 'false') + '">' + esc(t) + '</button>';
     }).join('');
+    renderUttChips();
     var unknown = tn.length ? state.typed.filter(function(n){ return !findTier(n); }) : [];
     $('tier-warn').innerHTML = unknown.length ? '<div class="banner warn">Not found in any file: ' + esc(unknown.join(', ')) + '. Check the spelling against the tier names in ELAN.</div>' : '';
   }
 
+  /* Tiers that look like speech: most of their annotations have more than one word */
+  function speechTiers(chosen){
+    var n = {}, words = {};
+    state.anns.forEach(function(a){ if (chosen[a.tier]) return; n[a.tier] = (n[a.tier] || 0) + 1; if (/\S\s+\S/.test(a.code)) words[a.tier] = (words[a.tier] || 0) + 1; });
+    return Object.keys(n).filter(function(t){ return n[t] >= 3 && (words[t] || 0) / n[t] >= 0.5; }).sort();
+  }
+  function renderUttChips(){
+    var tn = Object.keys(state.tiers).sort(), sel = selectedUtt();
+    $('utt-row').hidden = !tn.length;
+    $('utt-tiers').innerHTML = tn.map(function(t){ return '<button type="button" class="tier-chip" data-utt="' + esc(t) + '" aria-pressed="' + (sel[t] ? 'true' : 'false') + '">' + esc(t) + '</button>'; }).join('');
+    $('utt-why').textContent = state.uttUser ? '' : state.uttHow === 'parent' ? 'Picked for you: these are the tiers your coded tiers are attached to in ELAN.' : state.uttHow === 'speech' ? 'Picked for you: these tiers look like speech. Click to change.' : '';
+  }
   function run(){
-    state.result = CC.compare(state.anns, state.meta, selected(), {ignoreCase: $('opt-case').checked});
+    var chosen = selected();
+    if (state.uttUser === null){
+      var roots = [];
+      Object.keys(chosen).forEach(function(t){ var r = rootOf(t); if (r !== t && state.tiers[r] && roots.indexOf(r) < 0) roots.push(r); });
+      state.uttHow = roots.length ? 'parent' : '';
+      if (!roots.length && Object.keys(chosen).length){ roots = speechTiers(chosen); if (roots.length) state.uttHow = 'speech'; }
+      state.uttTyped = roots.sort(); $('utt-input').value = state.uttTyped.join(', ');
+      renderUttChips();
+    }
+    var unknownUtt = Object.keys(state.tiers).length ? state.uttTyped.filter(function(n){ return !findTier(n); }) : [];
+    $('utt-warn').innerHTML = unknownUtt.length ? '<div class="banner warn">Utterance tier not found in any file: ' + esc(unknownUtt.join(', ')) + '.</div>' : '';
+    state.context = CC.context(state.anns, state.meta, selectedUtt());
+    if (state.prefixUser === null || state.prefixUser === undefined){
+      var total = 0, ok = 0;
+      state.anns.forEach(function(a){ if (chosen[a.tier]){ total++; if (CC.fits(a.tier, a.code)) ok++; } });
+      $('opt-prefix').checked = total >= 5 && ok / total >= 0.8;
+    }
+    state.result = CC.compare(state.anns, state.meta, chosen, {tierPrefix: $('opt-prefix').checked, ignoreCase: $('opt-case').checked, overlap: Math.min(100, Math.max(1, parseInt($('opt-ov').value, 10) || 100))});
     renderResults();
   }
 
@@ -731,13 +974,14 @@ if (typeof module !== 'undefined') module.exports = CC;
 
   function renderResults(){
     var R = state.result, w = [];
-    if (R.singles.length) w.push('Only one coder found for: ' + R.singles.join(', ') + '. These recordings are left out. Check that every coder\'s file starts with the same recording ID.');
-    if (R.noMeta) w.push(R.noMeta + ' annotations are in files whose names do not show a recording and a coder, and are left out. Rename them like F004_task_TM.eaf.');
+    var solo = soloGroups();
+    if (R.singles.length) w.push('Only one coder found for: ' + R.singles.join(', ') + '. Their annotations are listed at the end of the results, but there is nothing to compare them with yet. If another coder\'s files should be there, check that their names start with the same recording ID.');
+    if (R.noMeta) w.push(R.noMeta + ' annotations are in files whose names do not end with a coder, so they are listed at the end of the results but not compared. To compare them, rename the files like F004_task_TM.eaf.');
     $('warnings').innerHTML = w.map(function(x){ return '<div class="banner warn">' + esc(x) + '</div>'; }).join('');
     var total = R.rows.length, agree = R.rows.filter(function(r){ return !r.labels.length; }).length;
     $('headline').innerHTML = total
-      ? '<span><b>' + total + '</b> utterances</span><span><b>' + agree + '</b> in full agreement (' + pct(agree, total) + ')</span><span><b>' + (total - agree) + '</b> with a disagreement</span><span class="muted small">' + R.perRec.length + ' recordings, ' + R.coders.length + ' coders, ' + R.used + ' annotations</span>'
-      : '<span class="muted">' + (state.anns.length ? (Object.keys(selected()).length ? 'Nothing to compare for these tiers.' : 'Enter at least one tier in step 2 to see results.') : 'Nothing to compare yet. Upload a folder with files from at least two coders.') + '</span>';
+      ? '<span><b>' + total + '</b> utterances</span><span><b>' + agree + '</b> in full agreement (' + pct(agree, total) + ')</span><span><b>' + (total - agree) + '</b> with a disagreement</span><span class="muted small">' + R.perRec.length + ' recording' + (R.perRec.length === 1 ? '' : 's') + ', ' + R.coders.length + ' coders, ' + R.used + ' annotations' + (R.overlap < 100 ? '. Annotations that overlap by at least ' + R.overlap + '% are treated as the same utterance' : '') + '</span>'
+      : '<span class="muted">' + (solo.length ? 'Nothing to compare yet: ' + (solo.length === 1 ? 'this recording has' : 'these recordings have') + ' files from only one coder. ' + (solo.length === 1 ? 'Its' : 'Their') + ' annotations are listed below.' : state.anns.length ? (Object.keys(selected()).length ? 'Nothing to compare for these tiers.' : 'Enter at least one tier in step 2 to see results.') : 'Nothing to compare yet. Upload a folder with files from at least two coders.') + '</span>';
     $('rec-table').tHead.innerHTML = '<tr><th>Recording</th><th>Coders</th><th class="num-cell">Utterances</th><th class="num-cell">Full agreement</th><th class="num-cell">%</th>' + R.labels.map(function(l){ return '<th class="num-cell">' + l + '</th>'; }).join('') + '</tr>';
     $('rec-table').tBodies[0].innerHTML = R.perRec.map(function(s){
       return '<tr><td class="mono">' + esc(s.rec) + '</td><td class="mono">' + esc(s.coders.join(', ')) + '</td><td class="num-cell">' + s.rows + '</td><td class="num-cell">' + s.agree + '</td><td class="num-cell">' + pct(s.agree, s.rows) + '</td>' + R.labels.map(function(l){ return '<td class="num-cell">' + s.counts[l] + '</td>'; }).join('') + '</tr>';
@@ -760,7 +1004,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     return TYPES.filter(function(t){ return r.labels.indexOf(t) >= 0; }).map(function(t){
       var parts = codeParts;
       if (t === 'Different timing') parts = present.map(function(c){ return {coder: c, text: span(r.cells[c])}; });
-      if (t === 'Different tier') parts = present.map(function(c){ return {coder: c, lead: r.cells[c].code, text: 'on tier ' + r.cells[c].tier}; });
+      if (t === 'Different tier') parts = present.map(function(c){ return {coder: c, lead: r.cells[c].code, text: 'on tier ' + r.cells[c].tier + (r.misfit.indexOf(c) >= 0 ? ' (code is for another tier)' : '')}; });
       if (t === 'Missing') parts = r.missing.map(function(c){ return {coder: c, text: 'no annotation', none: true}; }).concat(present.map(function(c){ return {coder: c, text: 'has ' + r.cells[c].code}; }));
       return {type: t, row: r, parts: parts};
     });
@@ -794,12 +1038,12 @@ if (typeof module !== 'undefined') module.exports = CC;
     var who = l.parts.map(function(p){
       return '<div' + (p.none ? ' class="none"' : '') + '><span class="avatar" title="' + esc((files[p.coder] || []).join(', ')) + '">' + esc(p.coder) + '</span><span>' + (p.lead ? '<b>' + esc(p.lead) + '</b> ' : '') + esc(p.text) + '</span></div>';
     }).join('');
-    return '<article class="card ' + cls + '"><div class="card-top"><div class="card-time"><b>' + CC.fmt(r.b) + '</b><span>to ' + CC.fmt(r.e) + '</span></div></div>'
-      + '<div class="card-who">' + who + '</div><div class="card-foot"><span>' + (r.tiers.length > 1 ? 'Tiers' : 'Tier') + '</span> ' + esc(r.tiers.join(', ')) + '</div></article>';
+    return '<article class="card ' + cls + '"><div class="card-top"><div class="card-time"><b>' + CC.fmt(r.b) + '</b><span>to ' + CC.fmt(r.e) + '</span></div>' + '</div>'
+      + '<div class="card-who">' + who + '</div><div class="card-foot"><span>' + (r.tiers.length > 1 ? 'Tiers' : 'Tier') + '</span> ' + esc(r.tiers.join(', ')) + (l.type === 'Different timing' ? ' <span style="margin-left:10px">Overlap</span> ' + r.minOverlap + '%' : '') + '</div></article>';
   }
   function renderRows(){
     var R = state.result, MAX = 400;
-    state.open = state.open || {};
+    state.open = state.open || {}; state.done = state.done || {};
     $('rec-list').innerHTML = R.perRec.map(function(s, i){
       var nDis = s.counts['Different code'], nUn = s.counts['Different timing'] + s.counts['Different tier'] + s.counts['Missing'];
       var mine = visibleLines(s), files = filesOf(s);
@@ -822,11 +1066,134 @@ if (typeof module !== 'undefined') module.exports = CC;
             + (list.length > MAX ? '<p class="small muted">First ' + MAX + ' shown. Copy or save to get all ' + list.length + '.</p>' : '') + '</div></div>';
         }).join('') + '</div></div>';
       }).join('') + '</div>';
+      if (state.view === 'steps') body = stepsBody(s, mine, files);
+      else if (state.view === 'ctx') body = ctxBody(s, mine, files);
       var fileList = s.coders.map(function(c){ return '<span class="who"><b>' + esc(c) + '</b><span>' + esc((files[c] || []).join(', ')) + '</span></span>'; }).join('');
       return '<details class="rec" data-rec="' + esc(s.rec) + '"' + (state.open[s.rec] ? ' open' : '') + '><summary id="rec-btn-' + i + '"><span class="rec-id">' + esc(s.rec) + '</span>'
         + '<span class="count un' + (nUn ? '' : ' zero') + '">' + nUn + ' unmatched</span><span class="count dis' + (nDis ? '' : ' zero') + '">' + nDis + ' disagreement' + (nDis === 1 ? '' : 's') + '</span>'
         + '<span class="small muted">' + s.rows + ' utterances, coders ' + esc(s.coders.join(', ')) + '</span></summary><div class="rec-body"><div class="files small"><span class="muted">Files:</span> ' + fileList + '</div>' + body + '</div></details>';
-    }).join('') || '<p class="muted">Recordings appear here once there is something to compare.</p>';
+    }).join('') + soloHtml() || '<p class="muted">Recordings appear here once there is something to compare.</p>';
+  }
+  /* Files with no other coder to compare with: one group per recording (or per file, when the name has no coder) */
+  function soloGroups(){
+    var R = state.result, chosen = selected(), groups = {}, order = [];
+    if (!R) return [];
+    state.anns.forEach(function(a){
+      if (!chosen[a.tier]) return;
+      var m = state.meta[a.source]; if (!m || !m.rec) return;
+      if (m.coder && R.singles.indexOf(m.rec) < 0) return;
+      var key = m.coder ? m.rec : m.rec + ' | ' + a.source, g = groups[key];
+      if (!g){ g = groups[key] = {key: key, rec: m.rec, coder: m.coder, sources: [], anns: []}; order.push(g); }
+      if (g.sources.indexOf(a.source) < 0) g.sources.push(a.source);
+      g.anns.push(a);
+    });
+    order.forEach(function(g){ g.anns.sort(function(x, y){ return x.b - y.b || x.e - y.e || (x.tier < y.tier ? -1 : 1); }); });
+    return order.sort(function(x, y){ return x.key < y.key ? -1 : 1; });
+  }
+  function soloHtml(){
+    var groups = soloGroups(), q = $('f-text').value.trim().toLowerCase(), rule = state.result.tierPrefix, uttSet = selectedUtt(), MAX = 400;
+    if (!groups.length) return '';
+    var ctxView = state.view === 'ctx';
+    var line = function(u, kind, tag){
+      if (!u) return '<div class="ctx-line ' + kind + ' empty"><span class="tag">' + tag + '</span><span class="muted">' + (kind === 'main' ? 'No utterance found at this time' : 'none') + '</span></div>';
+      return '<div class="ctx-line ' + kind + '"><span class="tag">' + tag + '</span><span class="spk">' + esc(u.tier) + '</span>' + (kind === 'main' ? '<span class="said">' + esc(u.text) + '</span>' : '<b class="said">' + esc(u.text) + '</b>') + '</div>';
+    };
+    return '<h3 class="solo-head">Only one coder so far</h3><p class="small muted">Nothing to compare these with yet, so each annotation is listed by time.' + (rule ? ' Codes that do not match their tier are marked.' : '') + '</p>'
+      + groups.map(function(g){
+        var list = g.anns.filter(function(a){ return !q || a.code.toLowerCase().indexOf(q) >= 0; });
+        var off = rule ? g.anns.filter(function(a){ return !CC.fits(a.tier, a.code); }).length : 0;
+        var who = g.coder || '?', title = esc(g.sources.join(', '));
+        var codeOf = function(a){ return a.code === '' ? '(blank)' : a.code; };
+        var body;
+        if (!list.length) body = '<p class="small muted">Nothing matches the filter.</p>';
+        else if (ctxView){
+          var said = [];
+          state.anns.forEach(function(a){ if (uttSet[a.tier] && g.sources.indexOf(a.source) >= 0) said.push({b: a.b, e: a.e, tier: a.tier, text: a.code}); });
+          said.sort(function(x, y){ return x.b - y.b || x.e - y.e || (x.tier < y.tier ? -1 : 1); });
+          if (!Object.keys(uttSet).length) body = '<p class="small muted">To use this view, enter the utterance tiers in step 2: the tiers that hold what was said.</p>';
+          else if (!said.length) body = '<p class="small muted">No utterances were found on those tiers in this file.</p>';
+          else body = '<ol class="steps">' + list.slice(0, MAX).map(function(a){
+            var bad = rule && !CC.fits(a.tier, a.code), root = rootOf(a.tier), i = CC.findUtterance(said, a.b, a.e, root !== a.tier ? root : null);
+            return '<li class="step ctx"><div class="step-main"><div class="step-top"><b class="step-time">' + CC.fmt(a.b) + '</b><span class="step-end">to ' + CC.fmt(a.e) + '</span>' + (bad ? '<span class="chip tier">Code is for another tier</span>' : '') + '</div>'
+              + '<div class="ctx-lines">' + line(i > 0 ? said[i - 1] : null, 'near', 'before') + line(i >= 0 ? said[i] : null, 'main', 'utterance') + line(i >= 0 && i < said.length - 1 ? said[i + 1] : null, 'near', 'after') + '</div>'
+              + '<div class="card-who"><div><span class="avatar" title="' + title + '">' + esc(who) + '</span><span><b>' + esc(codeOf(a)) + '</b></span></div></div><div class="card-foot"><span>Tier</span> ' + esc(a.tier) + '</div></div></li>';
+          }).join('') + '</ol>';
+        } else {
+          var cards = list.slice(0, MAX).map(function(a){
+            var bad = rule && !CC.fits(a.tier, a.code);
+            return '<article class="card ' + (bad ? 'tier' : 'ok') + '"><div class="card-top"><div class="card-time"><b>' + CC.fmt(a.b) + '</b><span>to ' + CC.fmt(a.e) + '</span></div></div>'
+              + '<div class="card-who"><div><span class="avatar" title="' + title + '">' + esc(who) + '</span><span><b>' + esc(codeOf(a)) + '</b>' + (bad ? ' (code is for another tier)' : '') + '</span></div></div>'
+              + '<div class="card-foot"><span>Tier</span> ' + esc(a.tier) + '</div></article>';
+          }).join('');
+          body = '<div class="board"><div class="lane solo-lane" style="--n:1"><div class="lane-head"><h4>Annotations</h4><span class="count zero">' + list.length + '</span><span class="small muted">By time</span></div>'
+            + '<div class="lane-cols"><div class="col"><div class="col-body">' + cards + '</div></div></div></div></div>';
+        }
+        var id = 'solo:' + g.key;
+        return '<details class="rec solo" data-rec="' + esc(id) + '"' + (state.open[id] ? ' open' : '') + '><summary><span class="rec-id">' + esc(g.rec) + '</span><span class="count solo-count">1 coder</span>'
+          + (off ? '<span class="count tierc">' + off + ' code' + (off === 1 ? '' : 's') + ' for another tier</span>' : '')
+          + '<span class="small muted">' + g.anns.length + ' annotations, ' + (g.coder ? 'coder ' + esc(g.coder) : 'no coder in the file name') + '</span></summary><div class="rec-body"><div class="files small"><span class="muted">File' + (g.sources.length > 1 ? 's' : '') + ':</span> ' + esc(g.sources.join(', ')) + '</div>'
+          + body + (list.length > MAX ? '<p class="small muted">First ' + MAX + ' annotations shown.</p>' : '') + '</div></details>';
+      }).join('');
+  }
+
+  var ACTIONS = {
+    'Missing': function(r){ var who = r.missing.join(', '); return 'Missing for ' + who + '. Decide whether ' + who + ' should add this annotation or the other coders should remove theirs.'; },
+    'Different tier': function(r){ return r.misfit.length ? 'A code is on a tier it does not match (' + r.misfit.join(', ') + '). Move the annotation to the right tier, or correct the code.' : 'Tiers differ. Agree on the tier and move the annotation there.'; },
+    'Different timing': function(r){ return 'Timing differs: the annotations overlap by ' + r.minOverlap + '%' + (state.result.overlap < 100 ? ', below your ' + state.result.overlap + '%' : '') + '. Agree on the start and end time.'; },
+    'Different code': function(){ return 'Codes differ. Agree on one code.'; }
+  };
+  var STEP_ORDER = ['Missing', 'Different tier', 'Different timing', 'Different code'];
+  function stepKey(r){ return [r.rec, r.b, r.e, r.tiers.join('/')].join('|'); }
+  /* One step per utterance, in time order, whatever kinds of problem it has */
+  function stepsBody(s, mine, files){
+    var rows = [], MAX = 600;
+    mine.forEach(function(l){ if (l.type !== 'Agree' && rows.indexOf(l.row) < 0) rows.push(l.row); });
+    if (!rows.length) return '<p class="small muted">Nothing to fix for this filter.</p>';
+    var done = rows.filter(function(r){ return state.done[stepKey(r)]; }).length;
+    var items = rows.slice(0, MAX).map(function(r, i){
+      var labels = STEP_ORDER.filter(function(t){ return r.labels.indexOf(t) >= 0; }), key = stepKey(r), isDone = !!state.done[key];
+      var chips = labels.map(function(t){ return '<span class="chip ' + chipClass[t] + '">' + (t === 'Missing' ? 'Missing for ' + esc(r.missing.join(', ')) : NAMES[t]) + '</span>'; }).join('');
+      var who = s.coders.map(function(c){
+        var x = r.cells[c], title = esc((files[c] || []).join(', '));
+        if (!x) return '<div class="none"><span class="avatar" title="' + title + '">' + esc(c) + '</span><span>no annotation</span></div>';
+        var bits = '<b>' + esc(x.code) + '</b>' + (r.tierMixed || r.misfit.indexOf(c) >= 0 ? ' on tier ' + esc(x.tier) : '') + (r.misfit.indexOf(c) >= 0 ? ' (code is for another tier)' : '') + (r.timeMixed ? ', ' + span(x) : '');
+        return '<div><span class="avatar" title="' + title + '">' + esc(c) + '</span><span>' + bits + '</span></div>';
+      }).join('');
+      return '<li class="step check' + (isDone ? ' done' : '') + '" data-key="' + esc(key) + '"><label class="step-check"><span class="step-n">' + (i + 1) + '</span><input type="checkbox" data-step="' + esc(key) + '"' + (isDone ? ' checked' : '') + ' aria-label="Mark step ' + (i + 1) + ' as done"></label>'
+        + '<div class="step-main"><div class="step-top"><b class="step-time">' + CC.fmt(r.b) + '</b><span class="step-end">to ' + CC.fmt(r.e) + '</span>' + chips + '</div>'
+        + '<ul class="step-do">' + labels.map(function(t){ return '<li>' + esc(ACTIONS[t](r)) + '</li>'; }).join('') + '</ul>'
+        + '<div class="card-who">' + who + '</div><div class="card-foot"><span>' + (r.tiers.length > 1 ? 'Tiers' : 'Tier') + '</span> ' + esc(r.tiers.join(', ')) + '</div></div></li>';
+    }).join('');
+    return '<p class="small"><span class="progress">' + done + ' of ' + rows.length + ' steps done.</span> <span class="muted">Click a step to tick it off.</span></p><ol class="steps">' + items + '</ol>'
+      + (rows.length > MAX ? '<p class="small muted">First ' + MAX + ' steps shown.</p>' : '');
+  }
+  /* Each finding with the utterance it is tied to, and the one before and after */
+  function ctxBody(s, mine, files){
+    var ctx = state.context && state.context[s.rec], MAX = 600, rows = [];
+    if (!Object.keys(selectedUtt()).length) return '<p class="small muted">To use this view, enter the utterance tiers in step 2: the tiers that hold what was said.</p>';
+    if (!ctx) return '<p class="small muted">No utterances were found on those tiers for this recording.</p>';
+    mine.forEach(function(l){ if (l.type !== 'Agree' && rows.indexOf(l.row) < 0) rows.push(l.row); });
+    if (!rows.length) return '<p class="small muted">Nothing to show for this filter.</p>';
+    var line = function(u, kind, tag){
+      if (!u) return '<div class="ctx-line ' + kind + ' empty"><span class="tag">' + tag + '</span><span class="muted">' + (kind === 'main' ? 'No utterance found at this time' : 'none') + '</span></div>';
+      return '<div class="ctx-line ' + kind + '"><span class="tag">' + tag + '</span><span class="spk">' + esc(u.tier) + '</span>' + (kind === 'main' ? '<span class="said">' + esc(u.text) + '</span>' : '<b class="said">' + esc(u.text) + '</b>') + '</div>';
+    };
+    var items = rows.slice(0, MAX).map(function(r){
+      var labels = STEP_ORDER.filter(function(t){ return r.labels.indexOf(t) >= 0; });
+      var chips = labels.map(function(t){ return '<span class="chip ' + chipClass[t] + '">' + (t === 'Missing' ? 'Missing for ' + esc(r.missing.join(', ')) : NAMES[t]) + '</span>'; }).join('');
+      var prefer = rootOf(r.tiers[0]), i = CC.findUtterance(ctx.list, r.b, r.e, prefer !== r.tiers[0] ? prefer : null);
+      var who = s.coders.map(function(c){
+        var x = r.cells[c], title = esc((files[c] || []).join(', '));
+        if (!x) return '<div class="none"><span class="avatar" title="' + title + '">' + esc(c) + '</span><span>no annotation</span></div>';
+        var bits = '<b>' + esc(x.code) + '</b>' + (r.tierMixed || r.misfit.indexOf(c) >= 0 ? ' on tier ' + esc(x.tier) : '') + (r.misfit.indexOf(c) >= 0 ? ' (code is for another tier)' : '') + (r.timeMixed ? ', ' + span(x) : '');
+        return '<div><span class="avatar" title="' + title + '">' + esc(c) + '</span><span>' + bits + '</span></div>';
+      }).join('');
+      return '<li class="step ctx"><div class="step-main"><div class="step-top"><b class="step-time">' + CC.fmt(r.b) + '</b><span class="step-end">to ' + CC.fmt(r.e) + '</span>' + chips + '</div>'
+        + '<div class="ctx-lines">' + line(i > 0 ? ctx.list[i - 1] : null, 'near', 'before') + line(i >= 0 ? ctx.list[i] : null, 'main', 'utterance') + line(i >= 0 && i < ctx.list.length - 1 ? ctx.list[i + 1] : null, 'near', 'after') + '</div>'
+        + '<div class="card-who">' + who + '</div><div class="card-foot"><span>' + (r.tiers.length > 1 ? 'Tiers' : 'Tier') + '</span> ' + esc(r.tiers.join(', ')) + '</div></div></li>';
+    }).join('');
+    return '<p class="small"><span class="progress">' + rows.length + ' findings.</span> <span class="muted">Utterance text is taken from coder ' + esc(ctx.from) + '\'s file.</span></p><ol class="steps">' + items + '</ol>'
+      + (rows.length > MAX ? '<p class="small muted">First ' + MAX + ' findings shown.</p>' : '');
   }
   function tableData(){
     var R = state.result, out = [['Recording', 'Problem', 'Tier', 'Begin', 'End', 'Details']];
@@ -845,12 +1212,14 @@ if (typeof module !== 'undefined') module.exports = CC;
   function readFiles(files, replace){
     files = files.filter(function(f){ return /\.eaf$/i.test(f.name); });
     if (!files.length){ state.errors = ['No .eaf files found. Choose the folder that holds your ELAN files.']; renderSetup(); return; }
-    var anns = state.example || replace ? [] : state.anns.slice(), errors = [], left = files.length, skipped = 0;
+    var anns = state.example || replace ? [] : state.anns.slice(), errors = [], left = files.length, skipped = 0, parents = {};
+    if (!(state.example || replace)) Object.keys(state.parents).forEach(function(t){ parents[t] = state.parents[t]; });
     files.forEach(function(f){
       var rd = new FileReader();
       rd.onload = function(){
         try {
           var res = CC.parseEaf(String(rd.result), f.name, DOMParser);
+          Object.keys(res.parents).forEach(function(t){ parents[t] = res.parents[t]; });
           anns = anns.filter(function(a){ return a.source !== f.name; }).concat(res.annotations);
           skipped += res.skipped;
           if (!res.annotations.length) errors.push(f.name + ': no time-aligned annotations found.');
@@ -865,6 +1234,7 @@ if (typeof module !== 'undefined') module.exports = CC;
       if (skipped) errors.push(skipped + ' annotations without a time alignment were skipped.');
       state.errors = errors;
       if (state.example){ state.typed = []; state.open = {}; }
+      state.prefixUser = null; state.uttUser = null; state.parents = parents;
       setData(anns, null, false);
     }
   }
@@ -893,7 +1263,7 @@ if (typeof module !== 'undefined') module.exports = CC;
   $('folder-input').addEventListener('change', function(e){ readFiles(Array.prototype.slice.call(e.target.files), true); e.target.value = ''; });
   $('file-input').addEventListener('change', function(e){ readFiles(Array.prototype.slice.call(e.target.files), false); e.target.value = ''; });
   $('btn-example').addEventListener('click', loadExample);
-  $('btn-clear').addEventListener('click', function(){ state.errors = []; state.typed = []; state.open = {}; setData([], null, false); });
+  $('btn-clear').addEventListener('click', function(){ state.errors = []; state.typed = []; state.open = {}; state.prefixUser = null; state.uttUser = null; state.parents = {}; setData([], null, false); });
   $('tier-input').addEventListener('input', function(e){
     var seen = {}; state.typed = e.target.value.split(',').map(function(x){ return x.trim(); }).filter(function(x){ var k = x.toLowerCase(); if (!x || seen[k]) return false; seen[k] = 1; return true; });
     renderSetup(); run();
@@ -906,11 +1276,63 @@ if (typeof module !== 'undefined') module.exports = CC;
     renderSetup(); run();
   });
   $('opt-case').addEventListener('change', run);
+  $('utt-tiers').addEventListener('click', function(e){
+    var t = e.target.dataset && e.target.dataset.utt; if (!t) return;
+    state.uttUser = true;
+    var had = state.uttTyped.filter(function(n){ return findTier(n) === t; });
+    state.uttTyped = had.length ? state.uttTyped.filter(function(n){ return findTier(n) !== t; }) : state.uttTyped.concat([t]);
+    $('utt-input').value = state.uttTyped.join(', ');
+    renderUttChips(); run();
+  });
+  /* Pages */
+  function showPage(name, anchor){
+    $('page-tool').hidden = name !== 'tool'; $('page-about').hidden = name !== 'about';
+    $('page-btn-tool').setAttribute('aria-selected', name === 'tool'); $('page-btn-about').setAttribute('aria-selected', name === 'about');
+    if (anchor && $(anchor)) $(anchor).scrollIntoView({block: 'start'}); else window.scrollTo(0, 0);
+  }
+  $('page-btn-tool').addEventListener('click', function(){ showPage('tool'); });
+  $('page-btn-about').addEventListener('click', function(){ showPage('about'); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-about]'); if (!a) return;
+    e.preventDefault(); showPage('about', a.dataset.about);
+  });
+  $('utt-input').addEventListener('input', function(e){
+    var seen = {}; state.uttUser = true;
+    state.uttTyped = e.target.value.split(',').map(function(x){ return x.trim(); }).filter(function(x){ var k = x.toLowerCase(); if (!x || seen[k]) return false; seen[k] = 1; return true; });
+    renderUttChips(); run();
+  });
+  $('opt-prefix').addEventListener('change', function(e){ state.prefixUser = e.target.checked; run(); });
+  $('opt-ov').addEventListener('input', run);
   $('rec-list').addEventListener('toggle', function(e){ var d = e.target; if (d.dataset && d.dataset.rec){ state.open = state.open || {}; state.open[d.dataset.rec] = d.open; } }, true);
-  function setAll(v){ state.open = {}; state.result.perRec.forEach(function(s){ state.open[s.rec] = v; }); renderRows(); }
+  function setAll(v){ state.open = {}; state.result.perRec.forEach(function(s){ state.open[s.rec] = v; }); soloGroups().forEach(function(g){ state.open['solo:' + g.key] = v; }); renderRows(); }
   $('btn-open').addEventListener('click', function(){ setAll(true); });
   $('btn-close').addEventListener('click', function(){ setAll(false); });
   $('f-issue').addEventListener('change', renderRows);
+  function setView(v){
+    state.view = v;
+    [['board', 'tab-board'], ['steps', 'tab-steps'], ['ctx', 'tab-ctx']].forEach(function(t){ $(t[1]).setAttribute('aria-selected', v === t[0]); });
+    renderRows();
+  }
+  $('btn-side').addEventListener('click', function(){
+    var on = !document.body.classList.contains('side');
+    document.body.classList.toggle('side', on);
+    $('btn-side').setAttribute('aria-pressed', on); $('btn-side').textContent = on ? 'Exit side-by-side' : 'Side-by-side with ELAN';
+    $('side-bar').hidden = !on; $('side-hint').hidden = on;
+    /* The columns of the By type view need a wide window, so the narrow layout opens on the steps list */
+    if (on && state.view === 'board') setView('steps');
+    if (on){ showPage('tool'); $('side-bar').scrollIntoView({block: 'start'}); }
+  });
+  $('tab-board').addEventListener('click', function(){ setView('board'); });
+  $('tab-steps').addEventListener('click', function(){ setView('steps'); });
+  $('tab-ctx').addEventListener('click', function(){ setView('ctx'); });
+  /* Clicking anywhere on a step ticks it; the checkbox itself still works on its own */
+  $('rec-list').addEventListener('click', function(e){
+    var li = e.target.closest && e.target.closest('li.step.check'); if (!li) return;
+    if (e.target.closest('label.step-check')) return;
+    if (window.getSelection && String(window.getSelection()).length) return;
+    var k = li.dataset.key; state.done[k] = !state.done[k]; renderRows();
+  });
+  $('rec-list').addEventListener('change', function(e){ var k = e.target.dataset && e.target.dataset.step; if (k !== undefined){ state.done[k] = e.target.checked; renderRows(); } });
   $('f-text').addEventListener('input', renderRows);
   $('btn-copy').addEventListener('click', function(){
     var text = delimited(tableData(), '\t');
@@ -922,12 +1344,12 @@ if (typeof module !== 'undefined') module.exports = CC;
     if (saver){ saver.save({filename: name, data: csv}).then(function(){ toast('Saved.'); }, function(err){ toast(err && err.code === 'declined' ? 'Save cancelled.' : 'Could not save here. Use Copy for Excel.'); }); return; }
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   });
-  function showSaves(){ $('btn-save').hidden = false; $('btn-xlsx').hidden = false; $('xlsx-note').hidden = false; }
+  function showSaves(){ $('btn-save').hidden = false; $('btn-xlsx').hidden = false; }
   $('btn-xlsx').addEventListener('click', function(){
     var R = state.result;
     if (!R || !R.rows.length){ toast('Nothing to save yet.'); return; }
     var name = 'coder-compare-check.xlsx', now = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
-    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.5', tiers: Object.keys(selected()).sort()};
+    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.15', tiers: Object.keys(selected()).sort()};
     toast('Building the Excel file...');
     CC.buildWorkbook(R, state.meta, info).then(function(bytes){
       var blob = new Blob([bytes], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
@@ -940,7 +1362,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     try { window.claude.use('downloads').then(function(d){ if (d){ saver = d; showSaves(); } }, function(){}); } catch (err){}
   }
 
-  function loadExample(){ var ex = CC.exampleData(); state.errors = []; state.open = {R01: true}; setData(ex.annotations, ex.meta, true, ['child', 'adult']); }
+  function loadExample(){ var ex = CC.exampleData(); state.errors = []; state.prefixUser = null; state.uttUser = null; state.parents = ex.parents; state.open = {R01: true}; setData(ex.annotations, ex.meta, true, ['child', 'adult']); }
   loadExample();
 })();
 </script>
