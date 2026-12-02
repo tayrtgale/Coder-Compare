@@ -21,6 +21,8 @@ It also lists the pairs of codes that are most often confused.
 
 If a recording has files from only one coder so far, Coder Compare still reads them and lists their annotations by time at the end of the results, as cards in the same style as the By type view, with a second column, Mismatched, for any code on the wrong tier (when the tier-letters option is ticked). In Steps in time order, those wrong-tier codes become a checklist. The Per utterance view also shows the utterance each is tied to. They are compared once another coder's files are added.
 
+New users can click **Guided tour** at the top of the page for a step-by-step walk through each part of the tool, using made-up example data.
+
 Findings can be viewed three ways (instructions and background are on the page's About and help tab):
 
 - **By type**: grouped by kind of problem.
@@ -76,13 +78,13 @@ The author designed the tool, decided how it should work, and tested it. The cod
 
 If you use Coder Compare in your research, please cite it:
 
-> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.17) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
+> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.18) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
 
 That DOI always points to the latest version. To cite the exact version you used, open the Zenodo page and copy the DOI listed for that version.
 
 A sentence you can adapt for a methods section:
 
-> Disagreements between coders were identified using Coder Compare (Version 1.17; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
+> Disagreements between coders were identified using Coder Compare (Version 1.18; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
 
 BibTeX:
 
@@ -91,7 +93,7 @@ BibTeX:
   author    = {Morales Long, Taylor G.},
   title     = {Coder Compare: Finds coder disagreements in ELAN files},
   year      = {2026},
-  version   = {1.17},
+  version   = {1.18},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24209256},
   url       = {https://doi.org/10.5281/zenodo.24209256}

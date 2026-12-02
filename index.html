@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Coder Compare, version 1.17. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
+<!-- Coder Compare, version 1.18. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -212,6 +212,19 @@ button,.btn,input[type=text],select{font-size:15px}
 .step.check{cursor:pointer}
 .step.check:hover{border-color:var(--accent)}
 .foot{text-align:center;max-width:none}
+.pagetabs .tour-btn{margin-left:auto;border-style:dashed}
+#tour{position:fixed;inset:0;z-index:50}
+#tour-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 4px var(--accent-soft),0 0 0 9999px rgba(4,36,58,.55);transition:all .25s ease;pointer-events:none}
+#tour-card{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 12px 32px rgba(4,36,58,.28);display:flex;flex-direction:column;gap:8px;transition:top .25s ease,left .25s ease;outline:none}
+#tour-card h3{font-size:16px}
+#tour-card p{max-width:none}
+.tour-dots{display:flex;gap:5px;flex-wrap:wrap}
+.tour-dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.tour-dots span.on{background:var(--accent)}
+.tour-nav{margin-top:4px}
+button.tour-link{border:0;background:none;padding:6px 2px;color:var(--muted);text-decoration:underline}
+.tour-try{font-weight:600;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){#tour-spot,#tour-card{transition:none}}
 .solo-head{margin-top:14px}
 .count.tierc{background:var(--tier-bg);color:var(--tier-ink)}
 .count.solo-count{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
@@ -281,6 +294,7 @@ body.side .files{display:none}
 <nav class="pagetabs" role="tablist" aria-label="Pages">
   <button type="button" role="tab" id="page-btn-tool" aria-selected="true">Compare</button>
   <button type="button" role="tab" id="page-btn-about" aria-selected="false">About and help</button>
+  <button type="button" id="page-btn-tour" class="tour-btn">Guided tour</button>
 </nav>
 
 <div class="page" id="page-tool">
@@ -399,6 +413,7 @@ body.side .files{display:none}
     <li><b>Upload the folder</b> that holds them. Only the .eaf files in it are read.</li>
     <li><b>Choose the coded tiers</b> to compare by clicking them, or type their names separated by commas, exactly as they appear in ELAN.</li>
     <li><b>Choose the utterance tiers</b> (optional): the tiers that hold what was said. They are used only by the Per utterance view. They are picked for you when your coded tiers are attached to them in ELAN, or when a tier looks like speech. Click to add or remove one.</li>
+    <li><b>New here?</b> Click <b>Guided tour</b> at the top for a two-minute walk through the page.</li>
     <li><b>Read the results</b> recording by recording, fix each finding in ELAN, and save the Excel check file if you want to verify the counts.</li>
   </ol>
   <h3>Options</h3>
@@ -462,13 +477,28 @@ body.side .files{display:none}
 
 <section aria-labelledby="a8">
   <h2 id="a8">Credit and citation</h2>
-  <p class="small">Version 1.17, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
-  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.17) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
+  <p class="small">Version 1.18, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
+  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.18) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
 </section>
 </div>
-<p class="small muted foot">Coder Compare version 1.17, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
+<p class="small muted foot">Coder Compare version 1.18, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="tour" hidden>
+  <div id="tour-spot"></div>
+  <div id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" tabindex="-1">
+    <div class="tour-count small muted" id="tour-count"></div>
+    <h3 id="tour-title"></h3>
+    <p id="tour-text" class="small"></p>
+    <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+    <div class="row tour-nav">
+      <button type="button" id="tour-skip" class="tour-link">Skip tour</button>
+      <span style="flex:1"></span>
+      <button type="button" id="tour-back">Back</button>
+      <button type="button" id="tour-next" class="primary">Next</button>
+    </div>
+  </div>
+</div>
 
 <script id="core">
 /* Pure logic: no DOM access except the XML parser passed in. */
@@ -1377,7 +1407,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     var R = state.result;
     if (!R || !R.rows.length){ toast('Nothing to save yet.'); return; }
     var name = 'coder-compare-check.xlsx', now = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
-    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.17', tiers: Object.keys(selected()).sort()};
+    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.18', tiers: Object.keys(selected()).sort()};
     toast('Building the Excel file...');
     CC.buildWorkbook(R, state.meta, info).then(function(bytes){
       var blob = new Blob([bytes], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
@@ -1390,6 +1420,98 @@ if (typeof module !== 'undefined') module.exports = CC;
     try { window.claude.use('downloads').then(function(d){ if (d){ saver = d; showSaves(); } }, function(){}); } catch (err){}
   }
 
+
+  /* Guided tour: highlights one part of the page at a time and explains it */
+  (function(){
+    var i = 0, steps, cur = null;
+    function vis(el){ return el && el.offsetParent !== null; }
+    function first(sel){ var all = document.querySelectorAll(sel); for (var k = 0; k < all.length; k++) if (vis(all[k])) return all[k]; return null; }
+    function openFirst(){ var r = state.result && state.result.perRec[0]; if (r && !state.open[r.rec]){ state.open[r.rec] = true; renderRows(); } }
+    steps = [
+      {el: '.pagetabs', title: 'Welcome to Coder Compare', text: 'This tour shows you each part of the page and what it does. It takes about two minutes. Use Next, or the arrow keys, to move along. You can leave at any time.'},
+      {el: '#drop', title: '1. Upload your folder', text: 'Drop the folder that holds every coder\'s .eaf files here, or click Choose folder. Only .eaf files are read, and they never leave your computer. For this tour we\'ve loaded made-up example data, so you can see real results.'},
+      {el: '#drop + p', title: 'Name your files like this', text: 'Each file name starts with the recording ID and ends with the coder, such as F004_task_TM.eaf. Files that share a recording ID are compared with each other. A recording with only one coder so far is still read and listed.'},
+      {el: '#tiers', title: '2. Choose the coded tiers', text: 'Every tier found in your files appears as a button. Click the ones you want to compare: dark means chosen. You can also type the names in the box above.'},
+      {el: '#utt-row', title: 'Utterance tiers (optional)', text: 'These are the tiers that hold what was said. They are picked for you when possible, and you can click to change them. They are used only to show each finding next to its utterance.'},
+      {el: '#opt-case', parent: '.row', title: 'Options', text: 'Ignore capital letters, check that codes match their tier (CHI:CON belongs on a tier ending in chi), and set the overlap needed for a match. Use the same overlap you use for Cohen\'s kappa in ELAN.'},
+      {el: '#headline', title: 'The summary', text: 'How many utterances were compared, how many every coder agreed on, and how many have a problem.'},
+      {el: '#rec-table', title: 'By recording', text: 'The same counts for each recording, split by kind of problem: different code, different tier, different timing and missing.'},
+      {el: '#f-issue', parent: '.row', title: 'Filter and save', text: 'Choose which problems to show, or search for a code. Copy for Excel, Save as CSV and Save Excel check file take the results out, but only when you click them. The Excel check file lets anyone verify the counts with formulas.'},
+      {el: '.tabs', title: 'Three ways to look at the findings', text: 'By type groups problems into columns. Steps in time order is a checklist. Per utterance shows what was said around each finding.'},
+      {el: '#rec-list .rec > summary', before: function(){ setView('board'); openFirst(); }, title: 'Open a recording', text: 'Each recording is a button with its counts of unmatched and disagreements. Click it to open or close it.'},
+      {el: '#rec-list .board .lane', before: function(){ setView('board'); openFirst(); }, title: 'By type', text: 'Disagreements here, and unmatched in the next group over, split into different timing, different tier and missing. Each card starts with the time stamp, then what each coder has, then the tier at the bottom.'},
+      {el: '#rec-list li.step.check', before: function(){ setView('steps'); openFirst(); }, title: 'Steps in time order', text: 'One step per utterance that needs fixing, in the order they happen. Find the time in ELAN, fix it, then <span class="tour-try">click anywhere on the step to tick it off</span>.', html: true},
+      {el: '#rec-list .ctx-lines', before: function(){ setView('ctx'); openFirst(); }, title: 'Per utterance', text: 'The utterance each finding is tied to, highlighted, with the one before and the one after in bold.'},
+      {el: '#btn-side', before: function(){ setView('board'); }, title: 'Side-by-side with ELAN', text: 'A narrow layout to keep next to ELAN while you fix things. All corrections are made in ELAN: this page never changes your files.'},
+      {el: '#page-btn-about', title: 'About and help', text: 'Full instructions, how utterances are matched, how your files are protected, and how to cite the tool are all here. You can restart this tour any time with Guided tour.'}
+    ];
+    function target(st){
+      var el = first(st.el); if (el && st.parent) el = el.closest(st.parent) || el;
+      return el;
+    }
+    function place(){
+      if (!cur) return;
+      var r = cur.getBoundingClientRect(), pad = 8, spot = $('tour-spot'), card = $('tour-card');
+      var top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad), h = Math.min(r.height + 2 * pad, window.innerHeight - 8), w = Math.min(r.width + 2 * pad, window.innerWidth - 8);
+      spot.style.top = top + 'px'; spot.style.left = left + 'px'; spot.style.width = w + 'px'; spot.style.height = h + 'px';
+      var cw = card.offsetWidth, ch = card.offsetHeight, gap = 14, y;
+      var x = Math.min(Math.max(8, left), window.innerWidth - cw - 8);
+      if (top + h + gap + ch < window.innerHeight) y = top + h + gap;
+      else if (top - gap - ch > 0) y = top - gap - ch;
+      else if (left + w + gap + cw < window.innerWidth){ x = left + w + gap; y = Math.min(Math.max(8, top), window.innerHeight - ch - 8); }
+      else if (left - gap - cw > 0){ x = left - gap - cw; y = Math.min(Math.max(8, top), window.innerHeight - ch - 8); }
+      else y = Math.max(8, window.innerHeight - ch - 8);
+      card.style.top = y + 'px'; card.style.left = x + 'px';
+    }
+    function show(n){
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      var st = steps[i];
+      if (st.before) st.before();
+      cur = target(st);
+      if (!cur){ if (n > i || n >= steps.length) return end(); return show(i + (n >= i ? 1 : -1)); }
+      $('tour-title').textContent = st.title;
+      if (st.html) $('tour-text').innerHTML = st.text; else $('tour-text').textContent = st.text;
+      $('tour-count').textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+      $('tour-dots').innerHTML = steps.map(function(_, k){ return '<span' + (k === i ? ' class="on"' : '') + '></span>'; }).join('');
+      $('tour-back').disabled = i === 0;
+      $('tour-next').textContent = i === steps.length - 1 ? 'Finish' : 'Next';
+      var r = cur.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight - 220) cur.scrollIntoView({block: r.height > window.innerHeight * 0.5 ? 'start' : 'center'});
+      requestAnimationFrame(function(){ place(); $('tour-card').focus(); });
+    }
+    function start(){
+      if (document.body.classList.contains('side')) $('btn-side').click();
+      showPage('tool');
+      if (!state.anns.length) loadExample();
+      $('tour').hidden = false;
+      show(0);
+    }
+    function end(){ $('tour').hidden = true; cur = null; $('page-btn-tour').focus(); }
+    $('page-btn-tour').addEventListener('click', start);
+    $('tour-next').addEventListener('click', function(){ if (i === steps.length - 1) end(); else show(i + 1); });
+    $('tour-back').addEventListener('click', function(){ show(i - 1); });
+    $('tour-skip').addEventListener('click', end);
+    document.addEventListener('keydown', function(e){
+      if ($('tour').hidden) return;
+      if (e.key === 'Escape') end();
+      else if (e.key === 'ArrowRight') $('tour-next').click();
+      else if (e.key === 'ArrowLeft' && i > 0) show(i - 1);
+    });
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    /* Clicks on the highlighted step still work, so the tick-off can be tried during the tour */
+    $('tour').addEventListener('click', function(e){
+      if (e.target !== $('tour') && e.target !== $('tour-spot')) return;
+      var r = cur && cur.getBoundingClientRect();
+      if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom){
+        $('tour').style.pointerEvents = 'none';
+        var under = document.elementFromPoint(e.clientX, e.clientY);
+        $('tour').style.pointerEvents = '';
+        if (under) under.click();
+        setTimeout(function(){ cur = target(steps[i]) || cur; place(); }, 30);
+      }
+    });
+  })();
   function loadExample(){ var ex = CC.exampleData(); state.errors = []; state.prefixUser = null; state.uttUser = null; state.parents = ex.parents; state.open = {R01: true}; setData(ex.annotations, ex.meta, true, ['child', 'adult']); }
   loadExample();
 })();
