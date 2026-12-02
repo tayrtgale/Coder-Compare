@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Coder Compare, version 1.16. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
+<!-- Coder Compare, version 1.17. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -462,11 +462,11 @@ body.side .files{display:none}
 
 <section aria-labelledby="a8">
   <h2 id="a8">Credit and citation</h2>
-  <p class="small">Version 1.16, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
-  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.16) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
+  <p class="small">Version 1.17, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
+  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.17) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
 </section>
 </div>
-<p class="small muted foot">Coder Compare version 1.16, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
+<p class="small muted foot">Coder Compare version 1.17, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1107,6 +1107,24 @@ if (typeof module !== 'undefined') module.exports = CC;
         var codeOf = function(a){ return a.code === '' ? '(blank)' : a.code; };
         var body;
         if (!list.length) body = '<p class="small muted">Nothing matches the filter.</p>';
+        else if (state.view === 'steps'){
+          var issues = rule ? list.filter(function(a){ return !CC.fits(a.tier, a.code); }) : [];
+          if (!rule) body = '<p class="small muted">To check this coder\'s codes, tick "Codes must start with their tier\'s last three letters" in step 2.</p>';
+          else if (!issues.length) body = '<p class="small muted">Nothing to fix: every code is on a tier it matches.</p>';
+          else {
+            var nDone = 0;
+            var items = issues.slice(0, MAX).map(function(a, i){
+              var key = ['solo', g.key, a.b, a.e, a.tier, a.code].join('|'), isDone = !!state.done[key];
+              if (isDone) nDone++;
+              return '<li class="step check' + (isDone ? ' done' : '') + '" data-key="' + esc(key) + '"><label class="step-check"><span class="step-n">' + (i + 1) + '</span><input type="checkbox" data-step="' + esc(key) + '"' + (isDone ? ' checked' : '') + ' aria-label="Mark step ' + (i + 1) + ' as done"></label>'
+                + '<div class="step-main"><div class="step-top"><b class="step-time">' + CC.fmt(a.b) + '</b><span class="step-end">to ' + CC.fmt(a.e) + '</span><span class="chip tier">Wrong tier</span></div>'
+                + '<ul class="step-do"><li>' + esc(codeOf(a)) + ' is on a tier it does not match. Move the annotation to the right tier, or correct the code.</li></ul>'
+                + '<div class="card-who"><div><span class="avatar" title="' + title + '">' + esc(who) + '</span><span><b>' + esc(codeOf(a)) + '</b> on tier ' + esc(a.tier) + ' (code is for another tier)</span></div></div>'
+                + '<div class="card-foot"><span>Tier</span> ' + esc(a.tier) + '</div></div></li>';
+            }).join('');
+            body = '<p class="small"><span class="progress">' + nDone + ' of ' + issues.length + ' steps done.</span> <span class="muted">Click a step to tick it off.</span></p><ol class="steps">' + items + '</ol>';
+          }
+        }
         else if (ctxView){
           var said = [];
           state.anns.forEach(function(a){ if (uttSet[a.tier] && g.sources.indexOf(a.source) >= 0) said.push({b: a.b, e: a.e, tier: a.tier, text: a.code}); });
@@ -1359,7 +1377,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     var R = state.result;
     if (!R || !R.rows.length){ toast('Nothing to save yet.'); return; }
     var name = 'coder-compare-check.xlsx', now = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
-    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.16', tiers: Object.keys(selected()).sort()};
+    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.17', tiers: Object.keys(selected()).sort()};
     toast('Building the Excel file...');
     CC.buildWorkbook(R, state.meta, info).then(function(bytes){
       var blob = new Blob([bytes], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
