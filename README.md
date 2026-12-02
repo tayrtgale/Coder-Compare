@@ -19,7 +19,7 @@ Created by Taylor G. Morales Long.
 
 It also lists the pairs of codes that are most often confused.
 
-If a recording has files from only one coder so far, Coder Compare still reads them and lists their annotations by time at the end of the results, as cards in the same style as the By type view. The Per utterance view also shows the utterance each is tied to. They are compared once another coder's files are added.
+If a recording has files from only one coder so far, Coder Compare still reads them and lists their annotations by time at the end of the results, as cards in the same style as the By type view, with a second column, Mismatched, for any code on the wrong tier (when the tier-letters option is ticked). The Per utterance view also shows the utterance each is tied to. They are compared once another coder's files are added.
 
 Findings can be viewed three ways (instructions and background are on the page's About and help tab):
 
@@ -76,13 +76,13 @@ The author designed the tool, decided how it should work, and tested it. The cod
 
 If you use Coder Compare in your research, please cite it:
 
-> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.15) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
+> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.16) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
 
 That DOI always points to the latest version. To cite the exact version you used, open the Zenodo page and copy the DOI listed for that version.
 
 A sentence you can adapt for a methods section:
 
-> Disagreements between coders were identified using Coder Compare (Version 1.15; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
+> Disagreements between coders were identified using Coder Compare (Version 1.16; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
 
 BibTeX:
 
@@ -91,7 +91,7 @@ BibTeX:
   author    = {Morales Long, Taylor G.},
   title     = {Coder Compare: Finds coder disagreements in ELAN files},
   year      = {2026},
-  version   = {1.15},
+  version   = {1.16},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24209256},
   url       = {https://doi.org/10.5281/zenodo.24209256}

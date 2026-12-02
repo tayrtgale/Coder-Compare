@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Coder Compare, version 1.15. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
+<!-- Coder Compare, version 1.16. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -389,7 +389,7 @@ body.side .files{display:none}
     <li><b>Missing</b>: some coders have an annotation that others do not.</li>
   </ul>
   <p class="small">Different tier, different timing and missing are counted together as <b>unmatched</b>.</p>
-  <p class="small">If a recording has files from only one coder so far, its annotations are still read and listed by time at the end of the results, in the same card style. The Per utterance view shows the utterance each is tied to. They are compared once another coder's files are added.</p>
+  <p class="small">If a recording has files from only one coder so far, its annotations are still read and listed by time at the end of the results, in the same card style, with a second column, Mismatched, for codes on the wrong tier (when the tier-letters option is ticked). The Per utterance view shows the utterance each is tied to. They are compared once another coder's files are added.</p>
 </section>
 
 <section aria-labelledby="a2">
@@ -462,11 +462,11 @@ body.side .files{display:none}
 
 <section aria-labelledby="a8">
   <h2 id="a8">Credit and citation</h2>
-  <p class="small">Version 1.15, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
-  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.15) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
+  <p class="small">Version 1.16, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
+  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.16) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
 </section>
 </div>
-<p class="small muted foot">Coder Compare version 1.15, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
+<p class="small muted foot">Coder Compare version 1.16, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1025,6 +1025,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     Object.keys(state.meta).forEach(function(src){ var m = state.meta[src]; if (m.rec === s.rec && m.coder) (by[m.coder] = by[m.coder] || []).push(src); });
     return by;
   }
+  var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
   var ICONS = {
     'Different code': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M15 5l-6 14"/></svg>',
     'Different timing': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
@@ -1119,14 +1120,23 @@ if (typeof module !== 'undefined') module.exports = CC;
               + '<div class="card-who"><div><span class="avatar" title="' + title + '">' + esc(who) + '</span><span><b>' + esc(codeOf(a)) + '</b></span></div></div><div class="card-foot"><span>Tier</span> ' + esc(a.tier) + '</div></div></li>';
           }).join('') + '</ol>';
         } else {
-          var cards = list.slice(0, MAX).map(function(a){
+          var card = function(a){
             var bad = rule && !CC.fits(a.tier, a.code);
             return '<article class="card ' + (bad ? 'tier' : 'ok') + '"><div class="card-top"><div class="card-time"><b>' + CC.fmt(a.b) + '</b><span>to ' + CC.fmt(a.e) + '</span></div></div>'
               + '<div class="card-who"><div><span class="avatar" title="' + title + '">' + esc(who) + '</span><span><b>' + esc(codeOf(a)) + '</b>' + (bad ? ' (code is for another tier)' : '') + '</span></div></div>'
               + '<div class="card-foot"><span>Tier</span> ' + esc(a.tier) + '</div></article>';
-          }).join('');
-          body = '<div class="board"><div class="lane solo-lane" style="--n:1"><div class="lane-head"><h4>Annotations</h4><span class="count zero">' + list.length + '</span><span class="small muted">By time</span></div>'
-            + '<div class="lane-cols"><div class="col"><div class="col-body">' + cards + '</div></div></div></div></div>';
+          };
+          var wrong = rule ? list.filter(function(a){ return !CC.fits(a.tier, a.code); }) : [];
+          var col = function(icon, cls, name, items, empty){
+            return '<div class="col"><div class="col-head"><span class="card-icon ' + cls + '">' + icon + '</span><h4>' + name + '</h4><span class="col-count">' + items.length + '</span></div><div class="col-body">'
+              + (items.length ? items.slice(0, MAX).map(card).join('') : '<p class="small muted col-empty">' + empty + '</p>') + '</div></div>';
+          };
+          body = '<div class="board">'
+            + '<div class="lane solo-lane" style="--n:1"><div class="lane-head"><h4>Annotations</h4><span class="count zero">' + list.length + '</span><span class="small muted">Everything this coder annotated, by time.</span></div>'
+            + '<div class="lane-cols">' + col(CLOCK, 'ok', 'By time', list, 'None') + '</div></div>'
+            + '<div class="lane solo-lane" style="--n:1"><div class="lane-head"><h4>Mismatched</h4><span class="count ' + (wrong.length ? 'tierc' : 'zero') + '">' + wrong.length + '</span><span class="small muted">Codes on a tier they do not belong to.</span></div>'
+            + '<div class="lane-cols">' + col(ICONS['Different tier'], 'tier', 'Wrong tier', wrong, rule ? 'None' : 'To check, tick "Codes must start with their tier\'s last three letters" in step 2.') + '</div></div>'
+            + '</div>';
         }
         var id = 'solo:' + g.key;
         return '<details class="rec solo" data-rec="' + esc(id) + '"' + (state.open[id] ? ' open' : '') + '><summary><span class="rec-id">' + esc(g.rec) + '</span><span class="count solo-count">1 coder</span>'
@@ -1349,7 +1359,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     var R = state.result;
     if (!R || !R.rows.length){ toast('Nothing to save yet.'); return; }
     var name = 'coder-compare-check.xlsx', now = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
-    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.15', tiers: Object.keys(selected()).sort()};
+    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.16', tiers: Object.keys(selected()).sort()};
     toast('Building the Excel file...');
     CC.buildWorkbook(R, state.meta, info).then(function(bytes){
       var blob = new Blob([bytes], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
