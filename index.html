@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Coder Compare, version 1.18. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
+<!-- Coder Compare, version 1.19. Copyright (c) 2026 Taylor G. Morales Long. Released under the MIT License. Embedded fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -212,6 +212,10 @@ button,.btn,input[type=text],select{font-size:15px}
 .step.check{cursor:pointer}
 .step.check:hover{border-color:var(--accent)}
 .foot{text-align:center;max-width:none}
+tr.pair-row{cursor:pointer}
+tr.pair-row:hover td, tr.pair-row:focus td{background:var(--accent-soft)}
+tr.pair-row:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.pair-go{color:var(--accent);text-decoration:underline;white-space:nowrap}
 .pagetabs .tour-btn{margin-left:auto;border-style:dashed}
 #tour{position:fixed;inset:0;z-index:50}
 #tour-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 4px var(--accent-soft),0 0 0 9999px rgba(4,36,58,.55);transition:all .25s ease;pointer-events:none}
@@ -363,7 +367,7 @@ body.side .files{display:none}
         <option value="Missing">Unmatched: missing</option>
         <option value="all">Everything, including agreed</option>
       </select>
-      <label class="small" for="f-text">Code contains</label><input type="text" id="f-text" size="10">
+      <label class="small" for="f-text">Search codes</label><input type="search" id="f-text" size="22" placeholder="e.g. CHI:CON, CHI:INS" aria-describedby="f-text-hint"><span class="small muted" id="f-text-hint">Comma between codes finds a pair</span>
       <button id="btn-open" type="button">Open all</button>
       <button id="btn-close" type="button">Close all</button>
       <span style="flex:1"></span>
@@ -386,8 +390,8 @@ body.side .files{display:none}
 
   <div class="block">
     <h3>Most common disagreements</h3>
-    <p class="small muted">Pairs of codes that coders gave to the same utterance, counted across all recordings.</p>
-    <div class="scroll"><table id="conf-table"><thead><tr><th>One code</th><th>Other code</th><th class="num-cell">Times</th></tr></thead><tbody></tbody></table></div>
+    <p class="small muted">Pairs of codes that coders gave to the same utterance, across all recordings. Utterances counts each utterance once; coder pairs counts every pair of coders who disagreed on it. Click a pair to see those utterances.</p>
+    <div class="scroll"><table id="conf-table"><thead><tr><th>One code</th><th>Other code</th><th class="num-cell">Utterances</th><th class="num-cell">Coder pairs</th><th></th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 </div>
@@ -416,6 +420,12 @@ body.side .files{display:none}
     <li><b>New here?</b> Click <b>Guided tour</b> at the top for a two-minute walk through the page.</li>
     <li><b>Read the results</b> recording by recording, fix each finding in ELAN, and save the Excel check file if you want to verify the counts.</li>
   </ol>
+  <h3>Searching for codes</h3>
+  <ul class="small">
+    <li><b>One code</b>, like <span class="mono">CON</span>, shows every utterance where any coder's code contains it.</li>
+    <li><b>Two or more codes</b>, separated by commas, like <span class="mono">CHI:CON, CHI:INS</span>, show only the utterances where different coders used each of them: the times the coders disagreed with exactly that pair.</li>
+    <li>In <b>Most common disagreements</b>, click a pair to search for it.</li>
+  </ul>
   <h3>Options</h3>
   <ul class="small">
     <li><b>Ignore capital letters in codes</b>: treats <span class="mono">CON</span> and <span class="mono">con</span> as the same code.</li>
@@ -477,11 +487,11 @@ body.side .files{display:none}
 
 <section aria-labelledby="a8">
   <h2 id="a8">Credit and citation</h2>
-  <p class="small">Version 1.18, 2 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
-  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.18) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
+  <p class="small">Version 1.19, 14 December 2026. Created by Taylor G. Morales Long. Released under the MIT License.</p>
+  <p class="small">If you use this tool in your research, please cite it: Morales Long, T. G. (2026). <i>Coder Compare</i> (Version 1.19) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24209256" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24209256</a>. An independent helper for files made with ELAN (The Language Archive, Max Planck Institute for Psycholinguistics). Not affiliated with ELAN.</p>
 </section>
 </div>
-<p class="small muted foot">Coder Compare version 1.18, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
+<p class="small muted foot">Coder Compare version 1.19, created by Taylor G. Morales Long. <a href="#" data-about="a8">How to cite</a></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tour" hidden>
@@ -1017,8 +1027,8 @@ if (typeof module !== 'undefined') module.exports = CC;
       return '<tr><td class="mono">' + esc(s.rec) + '</td><td class="mono">' + esc(s.coders.join(', ')) + '</td><td class="num-cell">' + s.rows + '</td><td class="num-cell">' + s.agree + '</td><td class="num-cell">' + pct(s.agree, s.rows) + '</td>' + R.labels.map(function(l){ return '<td class="num-cell">' + s.counts[l] + '</td>'; }).join('') + '</tr>';
     }).join('') || '<tr><td colspan="9" class="muted">No recordings with two or more coders.</td></tr>';
     $('conf-table').tBodies[0].innerHTML = R.confusions.slice(0, 15).map(function(c){
-      return '<tr><td class="mono">' + esc(c.x) + '</td><td class="mono">' + esc(c.y) + '</td><td class="num-cell">' + c.n + '</td></tr>';
-    }).join('') || '<tr><td colspan="3" class="muted">No code disagreements.</td></tr>';
+      return '<tr class="pair-row" tabindex="0" data-pair="' + esc(c.x + ', ' + c.y) + '" title="Show every utterance with this pair"><td class="mono">' + esc(c.x) + '</td><td class="mono">' + esc(c.y) + '</td><td class="num-cell">' + R.rows.filter(function(r){ return rowMatches(r, [c.x.toLowerCase(), c.y.toLowerCase()]); }).length + '</td><td class="num-cell">' + c.n + '</td><td class="small pair-go">Show these</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="muted">No code disagreements.</td></tr>';
     renderRows();
   }
 
@@ -1039,11 +1049,36 @@ if (typeof module !== 'undefined') module.exports = CC;
       return {type: t, row: r, parts: parts};
     });
   }
+  /* Search: one term finds any code that contains it. Two or more terms, separated by commas,
+     find utterances where different coders used each of them, such as a pair of codes they disagree on. */
+  function searchTerms(){
+    return $('f-text').value.split(/[,;+]|\s+(?:vs\.?|and|&)\s+/i).map(function(t){ return t.trim().toLowerCase(); }).filter(Boolean);
+  }
+  function termHits(term, code){
+    code = code.toLowerCase();
+    return code === term || code.split(/[^a-z0-9]+/).indexOf(term) >= 0 || (term.length > 2 && code.indexOf(term) >= 0);
+  }
+  function rowMatches(r, terms){
+    if (!terms.length) return true;
+    var codes = Object.keys(r.cells).map(function(c){ return r.cells[c].code; });
+    if (terms.length === 1) return codes.some(function(c){ return c.toLowerCase().indexOf(terms[0]) >= 0; });
+    /* Each term needs its own coder: try every way of giving terms to coders */
+    var used = [];
+    function fit(i){
+      if (i === terms.length) return true;
+      for (var k = 0; k < codes.length; k++){
+        if (used[k] || !termHits(terms[i], codes[k])) continue;
+        used[k] = true; if (fit(i + 1)) return true; used[k] = false;
+      }
+      return false;
+    }
+    return fit(0);
+  }
   function visibleLines(s){
-    var R = state.result, issue = $('f-issue').value, q = $('f-text').value.trim().toLowerCase(), out = [];
+    var R = state.result, issue = $('f-issue').value, terms = searchTerms(), out = [];
     R.rows.forEach(function(r){
       if (r.rec !== s.rec) return;
-      if (q && !Object.keys(r.cells).some(function(c){ return r.cells[c].code.toLowerCase().indexOf(q) >= 0; })) return;
+      if (!rowMatches(r, terms)) return;
       linesOf(r, s.coders).forEach(function(l){
         if (issue === 'all' || (issue === 'dis' && l.type !== 'Agree') || (issue === 'un' && l.type !== 'Agree' && l.type !== 'Different code') || issue === l.type) out.push(l);
       });
@@ -1122,7 +1157,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     return order.sort(function(x, y){ return x.key < y.key ? -1 : 1; });
   }
   function soloHtml(){
-    var groups = soloGroups(), q = $('f-text').value.trim().toLowerCase(), rule = state.result.tierPrefix, uttSet = selectedUtt(), MAX = 400;
+    var groups = soloGroups(), terms = searchTerms(), rule = state.result.tierPrefix, uttSet = selectedUtt(), MAX = 400;
     if (!groups.length) return '';
     var ctxView = state.view === 'ctx';
     var line = function(u, kind, tag){
@@ -1131,7 +1166,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     };
     return '<h3 class="solo-head">Only one coder so far</h3><p class="small muted">Nothing to compare these with yet, so each annotation is listed by time.' + (rule ? ' Codes that do not match their tier are marked.' : '') + '</p>'
       + groups.map(function(g){
-        var list = g.anns.filter(function(a){ return !q || a.code.toLowerCase().indexOf(q) >= 0; });
+        var list = g.anns.filter(function(a){ return !terms.length || terms.some(function(t){ return terms.length === 1 ? a.code.toLowerCase().indexOf(t) >= 0 : termHits(t, a.code); }); });
         var off = rule ? g.anns.filter(function(a){ return !CC.fits(a.tier, a.code); }).length : 0;
         var who = g.coder || '?', title = esc(g.sources.join(', '));
         var codeOf = function(a){ return a.code === '' ? '(blank)' : a.code; };
@@ -1392,6 +1427,16 @@ if (typeof module !== 'undefined') module.exports = CC;
   });
   $('rec-list').addEventListener('change', function(e){ var k = e.target.dataset && e.target.dataset.step; if (k !== undefined){ state.done[k] = e.target.checked; renderRows(); } });
   $('f-text').addEventListener('input', renderRows);
+  /* Clicking a pair in Most common disagreements searches for it */
+  function showPair(e){
+    var tr = e.target.closest && e.target.closest('tr.pair-row'); if (!tr) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    $('f-text').value = tr.dataset.pair; $('f-issue').value = 'dis'; renderRows(); setAll(true);
+    $('f-text').scrollIntoView({block: 'center'}); $('f-text').focus();
+  }
+  $('conf-table').addEventListener('click', showPair);
+  $('conf-table').addEventListener('keydown', showPair);
   $('btn-copy').addEventListener('click', function(){
     var text = delimited(tableData(), '\t');
     try { navigator.clipboard.writeText(text).then(function(){ toast('Copied. Paste into Excel.'); }, function(){ toast('Copy was blocked by the browser.'); }); }
@@ -1407,7 +1452,7 @@ if (typeof module !== 'undefined') module.exports = CC;
     var R = state.result;
     if (!R || !R.rows.length){ toast('Nothing to save yet.'); return; }
     var name = 'coder-compare-check.xlsx', now = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
-    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.18', tiers: Object.keys(selected()).sort()};
+    var info = {date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), version: '1.19', tiers: Object.keys(selected()).sort()};
     toast('Building the Excel file...');
     CC.buildWorkbook(R, state.meta, info).then(function(bytes){
       var blob = new Blob([bytes], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});

@@ -23,6 +23,8 @@ If a recording has files from only one coder so far, Coder Compare still reads t
 
 New users can click **Guided tour** at the top of the page for a step-by-step walk through each part of the tool, using made-up example data.
 
+**Searching for a pair of codes:** type two codes separated by a comma, like `CHI:CON, CHI:INS`, to see only the utterances where different coders used each of them. In Most common disagreements, click a pair to search for it.
+
 Findings can be viewed three ways (instructions and background are on the page's About and help tab):
 
 - **By type**: grouped by kind of problem.
@@ -78,13 +80,13 @@ The author designed the tool, decided how it should work, and tested it. The cod
 
 If you use Coder Compare in your research, please cite it:
 
-> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.18) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
+> Morales Long, T. G. (2026). *Coder Compare: Finds coder disagreements in ELAN files* (Version 1.19) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24209256
 
 That DOI always points to the latest version. To cite the exact version you used, open the Zenodo page and copy the DOI listed for that version.
 
 A sentence you can adapt for a methods section:
 
-> Disagreements between coders were identified using Coder Compare (Version 1.18; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
+> Disagreements between coders were identified using Coder Compare (Version 1.19; Morales Long, 2026) and resolved through discussion. Inter-coder reliability was calculated in ELAN.
 
 BibTeX:
 
@@ -93,7 +95,7 @@ BibTeX:
   author    = {Morales Long, Taylor G.},
   title     = {Coder Compare: Finds coder disagreements in ELAN files},
   year      = {2026},
-  version   = {1.18},
+  version   = {1.19},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24209256},
   url       = {https://doi.org/10.5281/zenodo.24209256}
